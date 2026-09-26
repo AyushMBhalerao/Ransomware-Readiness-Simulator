@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Ransomware Readiness & Response Simulator</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    
+    <!-- Sidebar - Fixed Left Edge -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo-mark">
+          <svg class="icon-svg icon-lg" viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">RANSOMWARE READINESS</div>
+          <div class="brand-subtitle">SOC Response Simulator</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Core Platform</div>
+        
+        <button id="navBtnOverview" class="nav-item active" type="button">
+          <div class="nav-item-left">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+              <rect width="7" height="9" x="3" y="3" rx="1"/>
+              <rect width="7" height="5" x="14" y="3" rx="1"/>
+              <rect width="7" height="9" x="14" y="12" rx="1"/>
+              <rect width="7" height="5" x="3" y="16" rx="1"/>
+            </svg>
+            <span>Overview</span>
+          </div>
+          <span class="status-dot-active" title="Active Module"></span>
+        </button>
+
+        <button id="navBtnAssessment" class="nav-item" type="button">
+          <div class="nav-item-left">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            <span>Assessment Module</span>
+          </div>
+          <span class="status-dot-active" title="Active Module"></span>
+        </button>
+
+        <button id="navBtnScoring" class="nav-item" type="button">
+          <div class="nav-item-left">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="m16 12-4-4-4 4"/>
+              <path d="M12 16V8"/>
+            </svg>
+            <span>Scoring & Maturity</span>
+          </div>
+          <span class="status-dot-active" title="Active Module"></span>
+        </button>
+
+        <button id="navBtnDetection" class="nav-item" type="button">
+          <div class="nav-item-left">
+            <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-amber);">
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+            <span>Sandbox Detection</span>
+          </div>
+          <span class="status-dot-active" title="Active Module"></span>
+        </button>
+
+        <button id="navBtnSimulator" class="nav-item" type="button">
+          <div class="nav-item-left">
+            <svg class="icon-svg" viewBox="0 0 24 24" style="color: #c4b5fd;">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            <span>What-If Simulator</span>
+          </div>
+          <span class="status-dot-active" title="Phase 5 Operational"></span>
+        </button>
+
+        <button id="navBtnRecommendations" class="nav-item" type="button">
+          <div class="nav-item-left">
+            <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-emerald);">
+              <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+              <path d="M9 18h6"/>
+              <path d="M10 22h4"/>
+            </svg>
+            <span>Recommendations</span>
+          </div>
+          <span class="status-dot-active" title="Phase 6 Complete"></span>
+        </button>
+
+        <button id="navBtnVisualization" class="nav-item" type="button">
+          <div class="nav-item-left">
+            <svg class="icon-svg" viewBox="0 0 24 24" style="color: #38bdf8;">
+              <path d="M3 3v18h18"/>
+              <path d="m19 9-5 5-4-4-3 3"/>
+            </svg>
+            <span>Visualization & Radar</span>
+          </div>
+          <span class="status-dot-active" title="Phase 7 Operational"></span>
+        </button>
+
+        <button id="navBtnReports" class="nav-item" type="button">
+          <div class="nav-item-left">
+            <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-amber);">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            <span>Reports</span>
+          </div>
+          <span class="status-dot-active" title="Phase 8 Complete"></span>
+        </button>
+
+        <button id="navBtnTabletop" class="nav-item" type="button">
+          <div class="nav-item-left">
+            <svg class="icon-svg" viewBox="0 0 24 24" style="color: #f43f5e;">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+              <line x1="4" y1="22" x2="4" y2="15"/>
+            </svg>
+            <span>Tabletop Simulator</span>
+          </div>
+          <span class="status-dot-active" title="Phase 9 Operational"></span>
+        </button>
+
+        <div class="nav-section-title">Upcoming Modules</div>
+
+        <div class="nav-item" style="cursor: not-allowed; opacity: 0.5;">
+          <div class="nav-item-left">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>System Hardening & Viva</span>
+          </div>
+          <span class="status-dot-muted" title="Phase 10"></span>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <div class="user-profile-badge">
+          <div id="userAvatar" class="user-avatar">U</div>
+          <div class="user-info">
+            <div id="userName" class="user-name">Loading...</div>
+            <div id="userRole" class="user-role-tag role-assessor">...</div>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn btn-secondary btn-sm" style="width: 100%;">
+          <svg class="icon-svg" viewBox="0 0 24 24">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area (Fixed Topbar + Scrollable Content) -->
+    <div class="main-wrapper">
+      
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-title" id="pageTitle">Platform Overview</div>
+        <div class="system-status-indicator">
+          <div id="dbStatusDot" class="status-dot"></div>
+          <span id="dbStatusText">Checking MySQL...</span>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="content-body">
+
+        <!-- ==================================================== -->
+        <!-- VIEW 1: Overview & Foundation Metrics                -->
+        <!-- ==================================================== -->
+        <section id="viewOverview" class="view-section active">
+          
+          <!-- Key Metrics Cards -->
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Backend Status</span>
+                <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--status-success);">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 14 14"/>
+                </svg>
+              </div>
+              <div class="card-metric" style="color: var(--status-success);">Active</div>
+              <div class="card-desc">Express REST API & MySQL Operational</div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Server Uptime</span>
+                <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-amber);">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <div id="uptimeMetric" class="card-metric mono">0s</div>
+              <div class="card-desc">Continuous local execution</div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Active Assessments</span>
+                <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-cyan);">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                </svg>
+              </div>
+              <div id="assessmentCountMetric" class="card-metric mono">0</div>
+              <div class="card-desc">Recorded in MySQL database</div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Sandbox Telemetry</span>
+                <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-amber);">
+                  <path d="M2 12h5l3 7 4-14 3 7h5"/>
+                </svg>
+              </div>
+              <div id="telemetryEventCountMetric" class="card-metric mono">0</div>
+              <div class="card-desc">Safe local file events monitored</div>
+            </div>
+          </div>
+
+          <!-- Quick Action Launch Banner -->
+          <div class="card" style="margin-bottom: 24px; border-color: rgba(245, 158, 11, 0.3); background: linear-gradient(135deg, #161b22 0%, #1c2128 100%);">
+            <div class="card-header">
+              <div>
+                <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Ransomware Preparedness & Detection Hub</h3>
+                <p style="font-size: 0.825rem; color: var(--text-secondary);">
+                  Evaluate readiness across 10 security domains, test What-If ransomware outbreak scenarios, and monitor live sandbox telemetry.
+                </p>
+              </div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button id="btnStartNewAssessmentQuick" class="btn btn-primary" style="width: auto;">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                  New Assessment
+                </button>
+                <button id="btnGoToVisualizationQuick" class="btn btn-secondary" style="width: auto; color: #38bdf8; border-color: rgba(56, 189, 248, 0.4);">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <path d="M3 3v18h18"/>
+                    <path d="m19 9-5 5-4-4-3 3"/>
+                  </svg>
+                  Radar & Analytics
+                </button>
+                <button id="btnGoToRecommendationsQuick" class="btn btn-secondary" style="width: auto; color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.4);">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+                    <path d="M9 18h6"/>
+                    <path d="M10 22h4"/>
+                  </svg>
+                  Recommendations
+                </button>
+                <button id="btnGoToSimulatorQuick" class="btn btn-secondary" style="width: auto;">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                  </svg>
+                  What-If Simulator
+                </button>
+                <button id="btnGoToDetectionQuick" class="btn btn-secondary" style="width: auto;">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/>
+                  </svg>
+                  Live Sandbox
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Roadmap Progress Card -->
+          <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header">
+              <span class="card-title">Project Phased Implementation Status</span>
+              <span class="status-dot-active" title="Phase 7 Operational"></span>
+            </div>
+            <div class="roadmap-container">
+              <div class="phase-item active">
+                <div class="phase-info">
+                  <h4>Phase 1: Project Foundation & RBAC Authentication</h4>
+                  <p>Node.js, Express REST API, MySQL pool, bcrypt hashing, JWT auth, Admin & Assessor roles.</p>
+                </div>
+                <span class="nav-badge badge-active">Complete</span>
+              </div>
+
+              <div class="phase-item active">
+                <div class="phase-info">
+                  <h4>Phase 2: Assessment Questionnaire & Organizational Profile</h4>
+                  <p>10 Domains, 30 controls, organizational profile (RTO/RPO), evidence notes, and persistence.</p>
+                </div>
+                <span class="nav-badge badge-active">Complete</span>
+              </div>
+
+              <div class="phase-item active">
+                <div class="phase-info">
+                  <h4>Phase 3: Scoring, Risk & 5-Level Maturity Engine</h4>
+                  <p>Algorithmic domain scoring, critical control failure checks, and readiness maturity modeling.</p>
+                </div>
+                <span class="nav-badge badge-active">Complete</span>
+              </div>
+
+              <div class="phase-item active">
+                <div class="phase-info">
+                  <h4>Phase 4: Harmless Local Sandbox Detection Engine</h4>
+                  <p>Real-time file monitoring in ./sandbox with burst, extension anomaly, and deletion spike rules.</p>
+                </div>
+                <span class="nav-badge badge-active">Complete</span>
+              </div>
+
+              <div class="phase-item active">
+                <div class="phase-info">
+                  <h4>Phase 5: What-If Ransomware Attack Simulator</h4>
+                  <p>Dynamic scenario modeling (storage encryption, phishing, backup wipe), RTO delay, and MITRE progression.</p>
+                </div>
+                <span class="nav-badge badge-active">Complete</span>
+              </div>
+
+              <div class="phase-item active">
+                <div class="phase-info">
+                  <h4>Phase 6: Prioritized Recommendations Engine</h4>
+                  <p>ROI-based prioritization, 3-tier action plans (Quick Wins, Core Projects, Hardening), and status tracking.</p>
+                </div>
+                <span class="nav-badge badge-active">Complete</span>
+              </div>
+
+              <div class="phase-item active">
+                <div class="phase-info">
+                  <h4>Phase 7: Data Visualization & Interactive Radar Charts</h4>
+                  <p>10-domain spider chart, industry benchmark overlays, 5-level maturity distribution, and dual gauges.</p>
+                </div>
+                <span class="nav-badge badge-active">Operational</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin Only User Directory -->
+          <div id="adminSection" class="card" style="display: none;">
+            <div class="card-header">
+              <span class="card-title">Registered Users Directory (Admin View)</span>
+              <span class="user-role-tag role-admin">Admin Privileges</span>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Created At</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ==================================================== -->
+        <!-- VIEW 2: Assessment Questionnaire Module              -->
+        <!-- ==================================================== -->
+        <section id="viewAssessment" class="view-section">
+          
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <label for="assessmentSelect" style="font-size: 0.825rem; color: var(--text-secondary); font-weight: 600;">
+                Target Assessment:
+              </label>
+              <select id="assessmentSelect" class="form-control form-select" style="min-width: 280px; width: auto;">
+                <option value="">-- Select or Create an Assessment --</option>
+              </select>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <button id="btnJumpToScoring" class="btn btn-secondary btn-sm">
+                <svg class="icon-svg" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 14 14"/>
+                </svg>
+                View Scores & Risk
+              </button>
+              <button id="btnOpenNewAssessmentModal" class="btn btn-primary btn-sm">
+                <svg class="icon-svg" viewBox="0 0 24 24">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                New Assessment
+              </button>
+            </div>
+          </div>
+
+          <!-- Assessment Active Workspace -->
+          <div id="assessmentActiveWorkspace" style="display: none;">
+            
+            <div class="org-profile-card">
+              <div class="org-info-block">
+                <h2 id="dispOrgName">Organization Name</h2>
+                <div class="org-meta-tags">
+                  <span class="meta-pill" id="dispOrgIndustry">Industry: Tech</span>
+                  <span class="meta-pill" id="dispOrgSize">Size: 51-200</span>
+                  <span class="meta-pill" id="dispOrgRto">Target RTO: 24h</span>
+                  <span class="meta-pill" id="dispOrgRpo">Target RPO: 12h</span>
+                </div>
+              </div>
+              <div>
+                <span id="dispAssessmentStatus" class="nav-badge badge-active" style="font-size: 0.75rem; padding: 4px 8px;">
+                  Status: Draft
+                </span>
+              </div>
+            </div>
+
+            <!-- Overall Progress Tracker -->
+            <div class="assessment-progress-wrapper">
+              <div class="progress-header">
+                <span>Assessment Completion</span>
+                <span id="progressText" class="mono">0 / 30 Controls (0%)</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div id="progressBarFill" class="progress-bar-fill"></div>
+              </div>
+            </div>
+
+            <!-- 10 Domain Selector Pills -->
+            <div id="domainPillsContainer" class="domain-pills-bar"></div>
+
+            <!-- Active Domain Header -->
+            <div style="margin-bottom: 14px;">
+              <h3 id="activeDomainTitle" style="font-size: 1.1rem; margin-bottom: 2px; color: var(--accent-amber);">
+                Domain Title
+              </h3>
+              <p id="activeDomainDesc" style="font-size: 0.825rem; color: var(--text-secondary);">
+                Domain Description
+              </p>
+            </div>
+
+            <!-- Controls List Container -->
+            <div id="controlsListContainer"></div>
+
+            <!-- Sticky Bottom Floating Action Bar -->
+            <div class="floating-actions-bar">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <button id="btnPrevDomain" class="btn btn-secondary btn-sm" type="button">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <polyline points="15 18 9 12 15 6"/>
+                  </svg>
+                  Previous
+                </button>
+                <button id="btnNextDomain" class="btn btn-secondary btn-sm" type="button">
+                  Next
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <polyline points="9 18 15 12 9 6"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span id="saveStatusIndicator" style="font-size: 0.78rem; color: var(--text-muted);">
+                  Ready
+                </span>
+                <button id="btnSaveAnswers" class="btn btn-success btn-sm" type="button">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                    <polyline points="17 21 17 13 7 13 7 21"/>
+                    <polyline points="7 3 7 8 15 8"/>
+                  </svg>
+                  Save Responses
+                </button>
+                <button id="btnCalculateFromBar" class="btn btn-primary btn-sm" type="button">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="m16 12-4-4-4 4"/>
+                    <path d="M12 16V8"/>
+                  </svg>
+                  Calculate Posture
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Empty State with Vector Icon -->
+          <div id="assessmentEmptyState" class="empty-state-card">
+            <div class="empty-state-icon-wrap">
+              <svg class="icon-svg icon-lg" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </div>
+            <h3 style="margin-bottom: 6px;">No Assessment Selected</h3>
+            <p style="color: var(--text-secondary); max-width: 440px; margin: 0 auto 18px; font-size: 0.85rem;">
+              Select an existing organization profile from the dropdown or initialize a new readiness assessment.
+            </p>
+            <button id="btnEmptyStateNew" class="btn btn-primary" style="width: auto;">
+              Initialize New Assessment
+            </button>
+          </div>
+
+        </section>
+
+        <!-- ==================================================== -->
+        <!-- VIEW 3: Scoring, Risk & Maturity Engine              -->
+        <!-- ==================================================== -->
+        <section id="viewScoring" class="view-section">
+          
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <label for="scoringAssessmentSelect" style="font-size: 0.825rem; color: var(--text-secondary); font-weight: 600;">
+                Assessment Profile:
+              </label>
+              <select id="scoringAssessmentSelect" class="form-control form-select" style="min-width: 280px; width: auto;"></select>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button id="btnRecalculateScore" class="btn btn-primary btn-sm">
+                <svg class="icon-svg" viewBox="0 0 24 24">
+                  <polyline points="23 4 23 10 17 10"/>
+                  <polyline points="1 20 1 14 7 14"/>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                </svg>
+                Recalculate Posture
+              </button>
+              <button id="btnGoToRecommendationsFromScoring" class="btn btn-secondary btn-sm" style="color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.4);">
+                <svg class="icon-svg" viewBox="0 0 24 24">
+                  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+                  <path d="M9 18h6"/>
+                  <path d="M10 22h4"/>
+                </svg>
+                View Recommendations
+              </button>
+              <button id="btnReturnToQuestionnaire" class="btn btn-secondary btn-sm">
+                <svg class="icon-svg" viewBox="0 0 24 24">
+                  <path d="M12 20h9"/>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                </svg>
+                Edit Answers
+              </button>
+            </div>
+          </div>
+
+          <div id="scoringActiveContainer" style="display: none;">
+            
+            <div class="score-hero-grid">
+              
+              <!-- Overall Readiness Score -->
+              <div class="score-hero-card score-primary">
+                <div class="card-header">
+                  <span class="card-title">Overall Readiness Score</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-amber);">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                </div>
+                <div id="dispReadinessScore" class="score-hero-val mono" style="color: var(--accent-amber);">
+                  0.0%
+                </div>
+                <div class="progress-bar-bg" style="margin-bottom: 8px;">
+                  <div id="readinessScoreBar" class="progress-bar-fill" style="width: 0%;"></div>
+                </div>
+                <div class="card-desc">Weighted score across 10 security domains (0–100%)</div>
+              </div>
+
+              <!-- Risk Rating -->
+              <div class="score-hero-card">
+                <div class="card-header">
+                  <span class="card-title">Inherent Risk Level</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-crimson);">
+                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                </div>
+                <div style="margin: 10px 0;">
+                  <span id="dispRiskBadge" class="risk-badge-large risk-moderate">Moderate</span>
+                </div>
+                <div class="card-metric mono" style="font-size: 1.25rem; margin-bottom: 4px;">
+                  Score: <span id="dispRiskScore">45</span>/100
+                </div>
+                <div id="riskOverrideNotice" class="card-desc" style="color: #fca5a5;">
+                  Calculated independently from readiness
+                </div>
+              </div>
+
+              <!-- Maturity Model -->
+              <div class="score-hero-card">
+                <div class="card-header">
+                  <span class="card-title">Maturity Posture</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" style="color: #c4b5fd;">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="m16 12-4-4-4 4"/>
+                  </svg>
+                </div>
+                <div id="dispMaturityLabel" class="card-metric" style="font-size: 1.25rem; color: #c4b5fd;">
+                  Level 1: Initial
+                </div>
+                <div id="dispMaturityDesc" class="card-desc" style="margin-bottom: 10px;">
+                  Ad-hoc, reactive defenses with structural gaps.
+                </div>
+                <div class="maturity-stepper">
+                  <div id="mStep1" class="maturity-step">L1<br>Initial</div>
+                  <div id="mStep2" class="maturity-step">L2<br>Developing</div>
+                  <div id="mStep3" class="maturity-step">L3<br>Defined</div>
+                  <div id="mStep4" class="maturity-step">L4<br>Managed</div>
+                  <div id="mStep5" class="maturity-step">L5<br>Optimized</div>
+                </div>
+              </div>
+
+              <!-- Critical Gaps Counter -->
+              <div class="score-hero-card">
+                <div class="card-header">
+                  <span class="card-title">Critical Control Gaps</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-crimson);">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                  </svg>
+                </div>
+                <div id="dispCriticalFailsCount" class="score-hero-val mono" style="color: var(--accent-crimson);">
+                  0
+                </div>
+                <div id="dispCriticalFailsText" class="card-desc" style="color: var(--text-secondary);">
+                  Core safeguards missing
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Critical Control Override Alert Callout -->
+            <div id="criticalOverrideCallout" class="critical-override-box" style="display: none;">
+              <h4>
+                <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-crimson);">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                </svg>
+                Critical Control Fail-Safe Override Triggered
+              </h4>
+              <p id="criticalOverrideReason" style="font-size: 0.825rem; color: #fecaca; margin-bottom: 10px;"></p>
+              <div id="criticalFailuresList"></div>
+            </div>
+
+            <!-- Domain Scores Grid -->
+            <div class="card-header" style="margin-top: 10px; margin-bottom: 14px;">
+              <div>
+                <h3 style="font-size: 1.05rem; margin-bottom: 2px;">10-Domain Posture Breakdown</h3>
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">
+                  Domain readiness weighted by threat severity.
+                </p>
+              </div>
+            </div>
+
+            <div id="domainScoresGrid" class="domain-scores-grid"></div>
+
+          </div>
+
+          <!-- Scoring Empty State -->
+          <div id="scoringEmptyState" class="empty-state-card">
+            <div class="empty-state-icon-wrap">
+              <svg class="icon-svg icon-lg" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 16V8"/>
+              </svg>
+            </div>
+            <h3 style="margin-bottom: 6px;">No Assessment Results Available</h3>
+            <p style="color: var(--text-secondary); max-width: 440px; margin: 0 auto 18px; font-size: 0.85rem;">
+              Complete the assessment questionnaire to calculate your readiness score and maturity tier.
+            </p>
+            <button id="btnGoToAssessmentFromScoring" class="btn btn-primary" style="width: auto;">
+              Go to Assessment Questionnaire
+            </button>
+          </div>
+
+        </section>
+
+        <!-- ==================================================== -->
+        <!-- VIEW 4: Harmless Sandbox Detection Engine (Phase 4)  -->
+        <!-- ==================================================== -->
+        <section id="viewDetection" class="view-section">
+          
+          <!-- Detection Status & Controls Header -->
+          <div class="dashboard-grid">
+            
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Telemetry Agent</span>
+                <span class="status-dot-active" title="Active"></span>
+              </div>
+              <div class="card-metric" style="color: var(--status-success); font-size: 1.4rem;">
+                Active Monitoring
+              </div>
+              <div class="card-desc mono" id="dispSandboxPath" style="font-size: 0.72rem; word-break: break-all;">
+                Target: ./sandbox
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Monitored Files</span>
+                <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-amber);">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                </svg>
+              </div>
+              <div id="dispMonitoredFiles" class="card-metric mono">0</div>
+              <div class="card-desc">Non-critical test files in sandbox</div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Active Alerts</span>
+                <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-crimson);">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                </svg>
+              </div>
+              <div id="dispActiveAlertsCount" class="card-metric mono" style="color: var(--accent-crimson);">0</div>
+              <div class="card-desc">Ransomware-like behavioral anomalies</div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Total Events</span>
+                <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-cyan);">
+                  <path d="M2 12h5l3 7 4-14 3 7h5"/>
+                </svg>
+              </div>
+              <div id="dispTotalEventsCount" class="card-metric mono">0</div>
+              <div class="card-desc">Safe file create/modify/delete logs</div>
+            </div>
+
+          </div>
+
+          <!-- Simulator Action Controls Bar -->
+          <div class="card" style="margin-bottom: 20px; border-color: rgba(245, 158, 11, 0.35);">
+            <div class="card-header" style="margin-bottom: 0;">
+              <div>
+                <h4 style="font-size: 0.95rem; margin-bottom: 2px;">Safe Attack Simulation Controls</h4>
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">
+                  Test detection rules in real-time. Operations strictly target dummy files in <code class="mono">./sandbox</code>.
+                </p>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button id="btnSimulateAttack" class="btn btn-primary btn-sm" type="button">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                  Run Safe Simulation
+                </button>
+                <button id="btnResetSandbox" class="btn btn-secondary btn-sm" type="button">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+                    <path d="M21 3v5h-5"/>
+                  </svg>
+                  Restore Sandbox Files
+                </button>
+                <button id="btnClearLogs" class="btn btn-secondary btn-sm" type="button">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                  </svg>
+                  Clear Logs
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dual Telemetry Layout (Events Stream vs Alerts) -->
+          <div class="telemetry-layout">
+            
+            <!-- Left: Real-Time Event Stream -->
+            <div class="telemetry-stream-panel">
+              <div class="telemetry-stream-header">
+                <div>
+                  <h4 style="font-size: 0.9rem; font-weight: 700;">Sandbox File-System Event Feed</h4>
+                  <span style="font-size: 0.72rem; color: var(--text-muted);">Real-time chokidar telemetry</span>
+                </div>
+                <span class="status-dot-active" title="Streaming Live"></span>
+              </div>
+              <div id="streamFeedList" class="stream-feed-list">
+                <!-- Dynamically populated events -->
+              </div>
+            </div>
+
+            <!-- Right: Detection Alerts Feed -->
+            <div class="telemetry-stream-panel">
+              <div class="telemetry-stream-header">
+                <div>
+                  <h4 style="font-size: 0.9rem; font-weight: 700;">Ransomware-Like Anomaly Alerts</h4>
+                  <span style="font-size: 0.72rem; color: var(--text-muted);">Rule-based multi-signal triggers</span>
+                </div>
+                <span id="alertsPulseIndicator" class="status-dot-active" style="background: var(--accent-crimson); box-shadow: 0 0 8px var(--accent-crimson);"></span>
+              </div>
+              <div id="alertsFeedList" class="alerts-feed-list">
+                <!-- Dynamically populated alerts -->
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ==================================================== -->
+        <!-- VIEW 5: What-If Ransomware Attack Simulator (Phase 5)-->
+        <!-- ==================================================== -->
+        <section id="viewSimulator" class="view-section">
+          
+          <div class="simulator-setup-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <label for="simAssessmentSelect" style="font-size: 0.825rem; color: var(--text-secondary); font-weight: 600;">
+                  Target Assessment Profile:
+                </label>
+                <select id="simAssessmentSelect" class="form-control form-select" style="min-width: 280px; width: auto;"></select>
+              </div>
+              <div>
+                <span class="nav-badge badge-active">Dynamic Threat Modeling</span>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label class="form-label">1. Select Ransomware Attack Scenario Template</label>
+              <div id="scenariosGridContainer" class="scenarios-grid">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="exposure-slider-wrap">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                <label class="form-label" style="margin-bottom: 0;">2. Target Asset Exposure Level</label>
+                <span id="dispExposureValue" class="mono" style="font-size: 0.95rem; font-weight: 700; color: var(--accent-amber);">50% Exposure</span>
+              </div>
+              <input type="range" id="exposureSlider" class="slider-custom" min="10" max="100" value="50" step="5">
+              <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); margin-top: 4px;">
+                <span>10% (Isolated Segment)</span>
+                <span>50% (Standard Departmental)</span>
+                <span>100% (Enterprise-Wide / Worst Case)</span>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end;">
+              <button id="btnRunSimulation" class="btn btn-primary" type="button" style="padding: 10px 24px;">
+                <svg class="icon-svg" viewBox="0 0 24 24">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+                Run What-If Simulation
+              </button>
+            </div>
+          </div>
+
+          <!-- Simulation Output Results Workspace -->
+          <div id="simResultsContainer" style="display: none;">
+            
+            <!-- Hero Stats Grid -->
+            <div class="score-hero-grid">
+              
+              <div class="score-hero-card score-primary">
+                <div class="card-header">
+                  <span class="card-title">Scenario Impact & Risk</span>
+                  <span id="simRiskBadge" class="risk-badge-large risk-high">High Risk</span>
+                </div>
+                <div id="simCalculatedImpact" class="score-hero-val mono" style="color: var(--accent-crimson);">
+                  68.4
+                </div>
+                <div class="progress-bar-bg" style="margin-bottom: 8px;">
+                  <div id="simImpactBar" class="progress-bar-fill" style="width: 68.4%; background: var(--status-danger);"></div>
+                </div>
+                <div class="card-desc" id="simFormulaDesc">
+                  Calculated Impact: Baseline × Exposure × Control Weakness
+                </div>
+              </div>
+
+              <div class="score-hero-card">
+                <div class="card-header">
+                  <span class="card-title">Defense Capability Scores</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-amber);">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px; margin: 10px 0;">
+                  <div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 2px;">
+                      <span>Containment Capability:</span>
+                      <strong id="simContainmentScore" class="mono">0%</strong>
+                    </div>
+                    <div class="progress-bar-bg" style="height: 4px;"><div id="simContainmentBar" class="progress-bar-fill" style="width: 0%;"></div></div>
+                  </div>
+                  <div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 2px;">
+                      <span>Detection Capability:</span>
+                      <strong id="simDetectionScore" class="mono">0%</strong>
+                    </div>
+                    <div class="progress-bar-bg" style="height: 4px;"><div id="simDetectionBar" class="progress-bar-fill" style="width: 0%;"></div></div>
+                  </div>
+                  <div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 2px;">
+                      <span>Recovery Capability:</span>
+                      <strong id="simRecoveryScore" class="mono">0%</strong>
+                    </div>
+                    <div class="progress-bar-bg" style="height: 4px;"><div id="simRecoveryBar" class="progress-bar-fill" style="width: 0%;"></div></div>
+                  </div>
+                </div>
+                <div class="card-desc">Evaluated against relevant control answers</div>
+              </div>
+
+              <div class="score-hero-card">
+                <div class="card-header">
+                  <span class="card-title">Estimated Operational Delay</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-amber);">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </div>
+                <div id="simEstimatedDowntime" class="score-hero-val mono" style="color: var(--accent-amber); font-size: 2.2rem;">
+                  72 hrs
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 4px;">
+                  Target RTO: <span id="simTargetRto" class="mono">24h</span> (Delay: <span id="simDelayFactor" class="mono" style="color: #fca5a5;">3.0x</span>)
+                </div>
+                <div class="card-desc" id="simFinancialTier">Financial Exposure: Severe ($$$)</div>
+              </div>
+
+              <div class="score-hero-card">
+                <div class="card-header">
+                  <span class="card-title">Critical Path Gaps</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-crimson);">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                  </svg>
+                </div>
+                <div id="simCriticalGapsCount" class="score-hero-val mono" style="color: var(--accent-crimson);">
+                  0
+                </div>
+                <div id="simCriticalGapsDesc" class="card-desc" style="color: var(--text-secondary);">
+                  Core safeguards missing along attack path
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Attack Progression Timeline (5 MITRE ATT&CK Stages) -->
+            <div class="card" style="margin-bottom: 24px;">
+              <div class="card-header">
+                <div>
+                  <h3 style="font-size: 1.05rem; margin-bottom: 2px;">MITRE ATT&CK Step-by-Step Attack Progression</h3>
+                  <p style="font-size: 0.8rem; color: var(--text-secondary);">
+                    Shows exactly where existing organizational controls block or mitigate the attack vs. where security gaps permit lateral propagation.
+                  </p>
+                </div>
+                <span class="nav-badge badge-active">Kill-Chain Analysis</span>
+              </div>
+
+              <div id="attackTimelineContainer" class="attack-timeline">
+                <!-- Dynamically generated stage cards -->
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Empty State -->
+          <div id="simEmptyState" class="empty-state-card">
+            <div class="empty-state-icon-wrap">
+              <svg class="icon-svg icon-lg" viewBox="0 0 24 24">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <h3 style="margin-bottom: 6px;">Ready for What-If Threat Modeling</h3>
+            <p style="color: var(--text-secondary); max-width: 460px; margin: 0 auto 18px; font-size: 0.85rem;">
+              Select a scenario template above and adjust target exposure to simulate the operational and financial impact on this organization.
+            </p>
+          </div>
+
+        </section>
+
+        <!-- ==================================================== -->
+        <!-- VIEW 6: Prioritized Recommendations Engine (Phase 6) -->
+        <!-- ==================================================== -->
+        <section id="viewRecommendations" class="view-section">
+          
+          <!-- Recommendation Setup & Action Bar -->
+          <div class="card" style="margin-bottom: 20px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+              <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <label for="recAssessmentSelect" style="font-size: 0.825rem; color: var(--text-secondary); font-weight: 600;">
+                  Target Assessment Profile:
+                </label>
+                <select id="recAssessmentSelect" class="form-control form-select" style="min-width: 280px; width: auto;"></select>
+                <span class="nav-badge badge-active">ROI-Prioritized Remediation</span>
+              </div>
+              
+              <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <button id="btnRefreshRecommendations" class="btn btn-primary btn-sm" type="button">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <polyline points="23 4 23 10 17 10"/>
+                    <polyline points="1 20 1 14 7 14"/>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                  </svg>
+                  Generate / Refresh Plan
+                </button>
+                <button id="btnGoToAssessmentFromRec" class="btn btn-secondary btn-sm" type="button">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                  </svg>
+                  Questionnaire
+                </button>
+                <button id="btnGoToSimulatorFromRec" class="btn btn-secondary btn-sm" type="button">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                  </svg>
+                  Simulator
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Recommendations Content -->
+          <div id="recActiveContainer" style="display: none;">
+            
+            <!-- Hero Metrics Grid (Top 4 Metrics) -->
+            <div class="score-hero-grid" style="margin-bottom: 20px;">
+              
+              <!-- Total Action Items -->
+              <div class="score-hero-card score-primary">
+                <div class="card-header">
+                  <span class="card-title">Total Action Items</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-amber);">
+                    <path d="M9 11l3 3L22 4"/>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                  </svg>
+                </div>
+                <div id="recTotalActions" class="score-hero-val mono" style="color: var(--accent-amber);">
+                  0
+                </div>
+                <div class="card-desc" id="recOpenResolvedDesc">
+                  0 Open · 0 In Progress · 0 Resolved
+                </div>
+              </div>
+
+              <!-- Critical Gaps -->
+              <div class="score-hero-card">
+                <div class="card-header">
+                  <span class="card-title">Critical Gaps</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-crimson);">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                  </svg>
+                </div>
+                <div id="recCriticalGaps" class="score-hero-val mono" style="color: var(--accent-crimson);">
+                  0
+                </div>
+                <div class="card-desc" style="color: #fca5a5;">
+                  High-leverage critical safeguards missing
+                </div>
+              </div>
+
+              <!-- Quick Wins Count -->
+              <div class="score-hero-card">
+                <div class="card-header">
+                  <span class="card-title">Immediate Quick Wins</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-emerald);">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                  </svg>
+                </div>
+                <div id="recQuickWinsCount" class="score-hero-val mono" style="color: var(--accent-emerald);">
+                  0
+                </div>
+                <div class="card-desc">
+                  High Impact / Low Effort immediate actions
+                </div>
+              </div>
+
+              <!-- Estimated Risk Reduction % -->
+              <div class="score-hero-card">
+                <div class="card-header">
+                  <span class="card-title">Est. Risk Reduction</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-cyan);">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                    <polyline points="17 6 23 6 23 12"/>
+                  </svg>
+                </div>
+                <div id="recRiskReduction" class="score-hero-val mono" style="color: var(--accent-cyan);">
+                  0.0%
+                </div>
+                <div class="progress-bar-bg" style="margin-bottom: 6px; height: 6px;">
+                  <div id="recRiskReductionBar" class="progress-bar-fill" style="width: 0%; background: var(--accent-cyan);"></div>
+                </div>
+                <div class="card-desc" id="recResolvedReductionDesc">
+                  Resolved Impact: 0.0% achieved
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Filter Toolbar -->
+            <div class="rec-filter-toolbar">
+              <div class="rec-filter-group">
+                <label for="recFilterDomain" class="rec-filter-label">Domain:</label>
+                <select id="recFilterDomain" class="form-control form-select rec-filter-select">
+                  <option value="ALL">All 10 Domains</option>
+                  <option value="BKP">BKP - Backup & Recovery</option>
+                  <option value="EDR">EDR - Endpoint & EDR</option>
+                  <option value="IAM">IAM - Identity & Access</option>
+                  <option value="NET">NET - Network Segmentation</option>
+                  <option value="EML">EML - Email & Phishing</option>
+                  <option value="VUL">VUL - Vulnerability & Patch</option>
+                  <option value="LOG">LOG - Logging & SIEM</option>
+                  <option value="IRP">IRP - Incident Response</option>
+                  <option value="REC">REC - Continuity & Recovery</option>
+                  <option value="AWR">AWR - Awareness & Training</option>
+                </select>
+              </div>
+
+              <div class="rec-filter-group">
+                <label for="recFilterTier" class="rec-filter-label">Priority Tier:</label>
+                <select id="recFilterTier" class="form-control form-select rec-filter-select">
+                  <option value="ALL">All 3 Tiers</option>
+                  <option value="IMMEDIATE_QUICK_WIN">⚡ Immediate Quick Wins</option>
+                  <option value="STRATEGIC_CORE">🛡️ Strategic Core Projects</option>
+                  <option value="OPERATIONAL_HARDENING">⚙️ Operational Hardening</option>
+                </select>
+              </div>
+
+              <div class="rec-filter-group">
+                <label for="recFilterEffort" class="rec-filter-label">Effort Level:</label>
+                <select id="recFilterEffort" class="form-control form-select rec-filter-select">
+                  <option value="ALL">All Efforts</option>
+                  <option value="Low">Low Effort</option>
+                  <option value="Medium">Medium Effort</option>
+                  <option value="High">High Effort</option>
+                </select>
+              </div>
+
+              <div class="rec-filter-group">
+                <label for="recFilterStatus" class="rec-filter-label">Status:</label>
+                <select id="recFilterStatus" class="form-control form-select rec-filter-select">
+                  <option value="ALL">All Statuses</option>
+                  <option value="ACTIVE" selected>Active (Open & In Progress)</option>
+                  <option value="OPEN">Open Only</option>
+                  <option value="IN_PROGRESS">In Progress</option>
+                  <option value="RESOLVED">Resolved</option>
+                  <option value="ACCEPTED_RISK">Accepted Risk</option>
+                </select>
+              </div>
+
+              <div class="rec-filter-group search-group" style="flex: 1; min-width: 180px;">
+                <input type="text" id="recSearchInput" class="form-control" placeholder="Search recommendations (e.g. MFA, EDR, Backup)...">
+              </div>
+
+              <button id="recBtnResetFilters" class="btn btn-secondary btn-sm" type="button" title="Reset all filters">
+                Reset
+              </button>
+            </div>
+
+            <!-- Tier Sections Container -->
+            <div id="recTiersContainer" class="rec-tiers-container">
+              
+              <!-- Tier 1: Immediate Quick Wins -->
+              <div id="tierSectionQuickWins" class="rec-tier-card">
+                <div class="rec-tier-header tier-header-quickwins">
+                  <div class="rec-tier-title-wrap">
+                    <span class="rec-tier-badge badge-quickwins">⚡ Tier 1</span>
+                    <div>
+                      <h3 class="rec-tier-title">Immediate Quick Wins (High Impact / Low Effort)</h3>
+                      <p class="rec-tier-subtitle">Rapid remediation yielding immediate blast-radius and attack surface reduction with minimal resource overhead</p>
+                    </div>
+                  </div>
+                  <div class="rec-tier-header-right">
+                    <span id="tierQuickWinsCountBadge" class="rec-count-badge">0 Items</span>
+                  </div>
+                </div>
+                <div id="tierQuickWinsGrid" class="rec-cards-grid">
+                  <!-- Dynamically populated cards -->
+                </div>
+              </div>
+
+              <!-- Tier 2: Strategic Core Projects -->
+              <div id="tierSectionStrategic" class="rec-tier-card">
+                <div class="rec-tier-header tier-header-strategic">
+                  <div class="rec-tier-title-wrap">
+                    <span class="rec-tier-badge badge-strategic">🛡️ Tier 2</span>
+                    <div>
+                      <h3 class="rec-tier-title">Strategic Core Projects (Foundational Infrastructure)</h3>
+                      <p class="rec-tier-subtitle">High-impact foundational infrastructure, EDR endpoint isolation, Active Directory tiered administration, and Immutable Backups</p>
+                    </div>
+                  </div>
+                  <div class="rec-tier-header-right">
+                    <span id="tierStrategicCountBadge" class="rec-count-badge">0 Items</span>
+                  </div>
+                </div>
+                <div id="tierStrategicGrid" class="rec-cards-grid">
+                  <!-- Dynamically populated cards -->
+                </div>
+              </div>
+
+              <!-- Tier 3: Operational Hardening -->
+              <div id="tierSectionHardening" class="rec-tier-card">
+                <div class="rec-tier-header tier-header-hardening">
+                  <div class="rec-tier-title-wrap">
+                    <span class="rec-tier-badge badge-hardening">⚙️ Tier 3</span>
+                    <div>
+                      <h3 class="rec-tier-title">Operational Hardening (Continuous Governance & Testing)</h3>
+                      <p class="rec-tier-subtitle">Continuous security hygiene, quarterly restore drills, executive tabletop simulations, employee phishing drills, and forensics retainers</p>
+                    </div>
+                  </div>
+                  <div class="rec-tier-header-right">
+                    <span id="tierHardeningCountBadge" class="rec-count-badge">0 Items</span>
+                  </div>
+                </div>
+                <div id="tierHardeningGrid" class="rec-cards-grid">
+                  <!-- Dynamically populated cards -->
+                </div>
+              </div>
+
+            </div>
+
+            <!-- No Filter Match State -->
+            <div id="recNoFilterMatch" class="empty-state-card" style="display: none; margin-top: 20px;">
+              <div class="empty-state-icon-wrap">
+                <svg class="icon-svg icon-lg" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+              </div>
+              <h3 style="margin-bottom: 6px;">No Recommendations Match Filter Criteria</h3>
+              <p style="color: var(--text-secondary); max-width: 440px; margin: 0 auto 16px; font-size: 0.85rem;">
+                Try adjusting the domain, tier, effort, or status filter to display more remediation action items.
+              </p>
+              <button id="recBtnClearFilterEmpty" class="btn btn-secondary btn-sm" type="button">Clear Filters</button>
+            </div>
+
+          </div>
+
+          <!-- Empty State (No Assessment Selected) -->
+          <div id="recEmptyState" class="empty-state-card">
+            <div class="empty-state-icon-wrap">
+              <svg class="icon-svg icon-lg" viewBox="0 0 24 24" style="color: var(--accent-emerald);">
+                <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+                <path d="M9 18h6"/>
+                <path d="M10 22h4"/>
+              </svg>
+            </div>
+            <h3 style="margin-bottom: 6px;">Prioritized Recommendations Engine</h3>
+            <p style="color: var(--text-secondary); max-width: 460px; margin: 0 auto 18px; font-size: 0.85rem;">
+              Select an active assessment above to generate an ROI-prioritized remediation roadmap categorized into Quick Wins, Core Projects, and Hardening.
+            </p>
+          </div>
+
+        </section>
+
+        <!-- ==================================================== -->
+        <!-- VIEW 7: Data Visualization & Interactive Radar       -->
+        <!-- ==================================================== -->
+        <section id="viewVisualization" class="view-section">
+
+          <!-- Top Action / Assessment Switcher Bar -->
+          <div class="card" style="margin-bottom: 20px;">
+            <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 style="font-size: 1.15rem; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+                  <svg class="icon-svg" viewBox="0 0 24 24" style="color: #38bdf8;">
+                    <path d="M3 3v18h18"/>
+                    <path d="m19 9-5 5-4-4-3 3"/>
+                  </svg>
+                  Security Posture Analytics & Interactive Radar
+                </h3>
+                <p style="font-size: 0.825rem; color: var(--text-secondary);">
+                  10-Domain Spider/Radar visualization, empirical industry benchmark overlays, 5-level maturity distribution, and risk/readiness gauges.
+                </p>
+              </div>
+
+              <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <label for="vizAssessmentSelect" style="font-size: 0.825rem; color: var(--text-secondary); font-weight: 500;">Active Assessment:</label>
+                <select id="vizAssessmentSelect" class="form-control form-select" style="min-width: 250px; height: 38px;">
+                  <option value="">-- Select an Assessment --</option>
+                </select>
+                <button id="btnRefreshVisualization" class="btn btn-secondary btn-sm" type="button" title="Refresh Visualization">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <polyline points="23 4 23 10 17 10"/>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                  </svg>
+                  Refresh
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Workspace Container -->
+          <div id="vizActiveContainer" style="display: none;">
+
+            <!-- Industry Benchmark Control Toolbar -->
+            <div class="card viz-benchmark-toolbar" style="margin-bottom: 20px;">
+              <div class="viz-toolbar-left">
+                <div class="viz-toolbar-label">
+                  <svg class="icon-svg" viewBox="0 0 24 24" style="color: #06B6D4;">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="2" y1="12" x2="22" y2="12"/>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                  </svg>
+                  <span>Industry Benchmark Comparison:</span>
+                </div>
+                <select id="vizBenchmarkSelect" class="form-control form-select" style="min-width: 240px; height: 36px; background-color: #0d1117;">
+                  <!-- Dynamically populated industry profiles -->
+                </select>
+                <label class="benchmark-toggle-switch">
+                  <input type="checkbox" id="vizToggleBenchmark" checked>
+                  <span class="toggle-slider"></span>
+                  <span class="toggle-text">Show Benchmark Overlay</span>
+                </label>
+              </div>
+              <div class="viz-toolbar-right">
+                <span id="vizBenchmarkDescBadge" class="viz-benchmark-desc">Comparing against industry baseline</span>
+              </div>
+            </div>
+
+            <!-- Top 4 KPI Metric Cards -->
+            <div class="dashboard-grid" style="margin-bottom: 24px;">
+              <div class="card">
+                <div class="card-header">
+                  <span class="card-title">Readiness vs. Benchmark</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" style="color: #38bdf8;">
+                    <path d="M18 15l-6-6-6 6"/>
+                  </svg>
+                </div>
+                <div id="vizMetricDelta" class="card-metric mono" style="color: #38bdf8;">--</div>
+                <div id="vizMetricDeltaDesc" class="card-desc">Compared to industry median</div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <span class="card-title">Top Domain Strength</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-emerald);">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
+                </div>
+                <div id="vizMetricStrength" class="card-metric mono" style="color: var(--accent-emerald);">--</div>
+                <div id="vizMetricStrengthName" class="card-desc">Highest scoring domain</div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <span class="card-title">Critical Domain Gap</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-crimson);">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                </div>
+                <div id="vizMetricGap" class="card-metric mono" style="color: var(--accent-crimson);">--</div>
+                <div id="vizMetricGapName" class="card-desc">Lowest scoring domain / largest gap</div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <span class="card-title">Inherent Risk Index</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-amber);">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                  </svg>
+                </div>
+                <div id="vizMetricRisk" class="card-metric mono">--</div>
+                <div id="vizMetricRiskDesc" class="card-desc">Exposure level</div>
+              </div>
+            </div>
+
+            <!-- Primary Visualization Row: Radar Chart + Domain Breakdown List -->
+            <div class="viz-primary-grid" style="margin-bottom: 24px;">
+              
+              <!-- 10-Domain Spider/Radar Chart Card -->
+              <div class="card viz-chart-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title" style="font-size: 1rem;">10-Domain Ransomware Readiness Spider Chart</h3>
+                    <p class="card-desc">Comprehensive multi-dimensional evaluation across all defensive layers</p>
+                  </div>
+                  <div class="viz-legend-pills">
+                    <span class="viz-legend-pill pill-current">
+                      <span class="legend-color-box box-amber"></span> Current Organization
+                    </span>
+                    <span id="vizLegendBenchmarkPill" class="viz-legend-pill pill-benchmark">
+                      <span class="legend-color-box box-cyan"></span> Industry Benchmark
+                    </span>
+                  </div>
+                </div>
+
+                <div class="radar-canvas-container">
+                  <canvas id="radarChartCanvas"></canvas>
+                </div>
+              </div>
+
+              <!-- Domain Breakdown & Benchmark Gap Analysis -->
+              <div class="card viz-table-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title" style="font-size: 1rem;">Domain Readiness & Gap Breakdown</h3>
+                    <p class="card-desc">Ranked domain posture vs target baseline</p>
+                  </div>
+                  <span id="vizDomainCountBadge" class="rec-count-badge">10 Domains</span>
+                </div>
+
+                <div id="vizDomainListContainer" class="viz-domain-list">
+                  <!-- Dynamically populated domain rows -->
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Secondary Visualization Row: Maturity Distribution Bar Chart + Gauges -->
+            <div class="viz-secondary-grid">
+              
+              <!-- Maturity Level Distribution Bar Chart -->
+              <div class="card viz-chart-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title" style="font-size: 1rem;">5-Level Maturity Distribution</h3>
+                    <p class="card-desc">Domain distribution across CMMI maturity tiers (Level 1 to Level 5)</p>
+                  </div>
+                  <span class="nav-badge badge-active">Maturity Model</span>
+                </div>
+
+                <div class="bar-canvas-container">
+                  <canvas id="maturityBarCanvas"></canvas>
+                </div>
+              </div>
+
+              <!-- Dual Posture Gauges (Readiness & Risk) -->
+              <div class="card viz-chart-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title" style="font-size: 1rem;">Readiness vs. Risk Posture Gauges</h3>
+                    <p class="card-desc">Overall organizational defense percentage vs threat exposure</p>
+                  </div>
+                  <span id="vizOverallMaturityTag" class="maturity-badge">Level --</span>
+                </div>
+
+                <div class="dual-gauges-container">
+                  
+                  <div class="gauge-box">
+                    <div class="gauge-canvas-wrapper">
+                      <canvas id="readinessGaugeCanvas"></canvas>
+                      <div class="gauge-center-overlay">
+                        <div id="vizReadinessGaugeValue" class="gauge-value">0%</div>
+                        <div class="gauge-sub">Readiness</div>
+                      </div>
+                    </div>
+                    <div class="gauge-footer-label">Overall Readiness</div>
+                  </div>
+
+                  <div class="gauge-box">
+                    <div class="gauge-canvas-wrapper">
+                      <canvas id="riskGaugeCanvas"></canvas>
+                      <div class="gauge-center-overlay">
+                        <div id="vizRiskGaugeValue" class="gauge-value" style="color: var(--accent-amber);">0%</div>
+                        <div class="gauge-sub">Exposure</div>
+                      </div>
+                    </div>
+                    <div class="gauge-footer-label">Inherent Risk Index</div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Empty State (No Assessment Selected) -->
+          <div id="vizEmptyState" class="empty-state-card">
+            <div class="empty-state-icon-wrap">
+              <svg class="icon-svg icon-lg" viewBox="0 0 24 24" style="color: #38bdf8;">
+                <path d="M3 3v18h18"/>
+                <path d="m19 9-5 5-4-4-3 3"/>
+              </svg>
+            </div>
+            <h3 style="margin-bottom: 6px;">Data Visualization & Interactive Radar Charts</h3>
+            <p style="color: var(--text-secondary); max-width: 460px; margin: 0 auto 18px; font-size: 0.85rem;">
+              Select an active assessment above to render the 10-Domain Spider/Radar chart, industry baseline benchmarks, maturity distribution, and readiness gauges.
+            </p>
+          </div>
+
+        </section>
+
+        <!-- ==================================================== -->
+        <!-- VIEW 8: Executive & Technical PDF Reports            -->
+        <!-- ==================================================== -->
+        <section id="viewReports" class="view-section">
+
+          <!-- Top Action / Assessment Switcher Bar -->
+          <div class="card" style="margin-bottom: 20px;">
+            <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 style="font-size: 1.15rem; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+                  <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-amber);">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                  </svg>
+                  Executive & Technical PDF Reports
+                </h3>
+                <p style="font-size: 0.825rem; color: var(--text-secondary);">
+                  Generate offline, deterministic, publication-grade cybersecurity readiness audits with Enterprise SOC styling.
+                </p>
+              </div>
+
+              <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <label for="reportsAssessmentSelect" style="font-size: 0.825rem; color: var(--text-secondary); font-weight: 500;">Active Assessment:</label>
+                <select id="reportsAssessmentSelect" class="form-control form-select" style="min-width: 250px; height: 38px;">
+                  <option value="">-- Select an Assessment --</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Workspace Container -->
+          <div id="reportsActiveContainer" style="display: none;">
+
+            <!-- Report Options Grid (2 Cards) -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-bottom: 24px;">
+              
+              <!-- Card 1: Executive Report -->
+              <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; border-top: 3px solid var(--accent-amber);">
+                <div>
+                  <div class="card-header" style="margin-bottom: 12px;">
+                    <div>
+                      <span class="nav-badge badge-active" style="margin-bottom: 8px; display: inline-block;">C-Suite & Board</span>
+                      <h3 class="card-title" style="font-size: 1.1rem; color: var(--text-primary);">Executive Readiness Audit Report</h3>
+                    </div>
+                    <svg class="icon-svg icon-lg" viewBox="0 0 24 24" style="color: var(--accent-amber);">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                      <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                  </div>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
+                    High-level 2-3 page executive summary designed for leadership and audit committees. Includes overall readiness score gauge, risk level classification, 5-level maturity rating, top 5 critical safeguard gaps, 10-domain defense visual, and a deterministic plain-English risk narrative.
+                  </p>
+                  <ul style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px; padding-left: 20px;">
+                    <li>Executive Risk Narrative & Posture Verdict</li>
+                    <li>Readiness Score, Risk Index & Maturity Tier</li>
+                    <li>10-Domain Defense Posture Visual (Vector Chart)</li>
+                    <li>Top Critical Safeguard Failures & Immediate Impact</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <button id="btnDownloadExecutiveReport" class="btn btn-primary" type="button" style="width: 100%; justify-content: center; gap: 8px;">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="7 10 12 15 17 10"/>
+                      <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Download Executive Report (PDF)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Card 2: Technical Report -->
+              <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; border-top: 3px solid #38bdf8;">
+                <div>
+                  <div class="card-header" style="margin-bottom: 12px;">
+                    <div>
+                      <span class="nav-badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); margin-bottom: 8px; display: inline-block;">SecOps & Engineers</span>
+                      <h3 class="card-title" style="font-size: 1.1rem; color: var(--text-primary);">Comprehensive Technical Audit Report</h3>
+                    </div>
+                    <svg class="icon-svg icon-lg" viewBox="0 0 24 24" style="color: #38bdf8;">
+                      <rect width="18" height="18" x="3" y="3" rx="2"/>
+                      <path d="M9 17V7h4a3 3 0 0 1 0 6H9"/>
+                    </svg>
+                  </div>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
+                    Exhaustive technical audit and remediation blueprint for cybersecurity teams and system administrators. Features granular breakdowns of all 30 controls across 10 domains with evidence notes, full 3-tier prioritized remediation roadmap with ROI scores, and latest What-If attack simulation kill-chain progression.
+                  </p>
+                  <ul style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px; padding-left: 20px;">
+                    <li>Full 30-Control Audit Across 10 Defensive Domains</li>
+                    <li>3-Tier Remediation Plan (Quick Wins, Core, Hardening)</li>
+                    <li>ROI-Based Priority Scoring & Technical Guidance</li>
+                    <li>What-If 5-Stage Attack Simulation Kill-Chain Results</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <button id="btnDownloadTechnicalReport" class="btn btn-secondary" type="button" style="width: 100%; justify-content: center; gap: 8px; border-color: rgba(56, 189, 248, 0.4); color: #38bdf8;">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="7 10 12 15 17 10"/>
+                      <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Download Technical Report (PDF)
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Download Status Banner -->
+            <div id="reportStatusBanner" style="display: none; padding: 12px 16px; border-radius: 6px; font-size: 0.85rem; margin-top: 10px;"></div>
+
+          </div>
+
+          <!-- Empty State (No Assessment Selected) -->
+          <div id="reportsEmptyState" class="empty-state-card">
+            <div class="empty-state-icon-wrap">
+              <svg class="icon-svg icon-lg" viewBox="0 0 24 24" style="color: var(--accent-amber);">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <h3 style="margin-bottom: 6px;">Executive & Technical PDF Reports</h3>
+            <p style="color: var(--text-secondary); max-width: 460px; margin: 0 auto 18px; font-size: 0.85rem;">
+              Select an active assessment above to generate and download publication-ready Executive Summaries or Comprehensive Technical Audit PDF reports.
+            </p>
+          </div>
+
+        </section>
+
+        <!-- ==================================================== -->
+        <!-- VIEW 9: Incident Response Tabletop Simulator         -->
+        <!-- ==================================================== -->
+        <section id="viewTabletop" class="view-section">
+
+          <!-- Workspace Header Card -->
+          <div class="card" style="margin-bottom: 20px;">
+            <div class="card-header">
+              <div>
+                <span class="card-title">Incident Response Tabletop Simulator</span>
+                <div class="card-desc">Interactive branching-narrative ransomware simulation testing crisis decision-making, containment velocity, and organizational process readiness.</div>
+              </div>
+              <div style="display: flex; gap: 10px; align-items: center;">
+                <label style="font-size: 0.8rem; color: var(--text-muted); font-weight: 500;">Active Assessment:</label>
+                <select id="tabletopAssessmentSelect" class="form-control form-select" style="min-width: 260px;">
+                  <option value="">-- Select Assessment --</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabletop Active Container -->
+          <div id="tabletopActiveContainer" style="display: none;">
+
+            <!-- Scenario Selection View (Before starting a run) -->
+            <div id="tabletopPickerView">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <div>
+                  <h3 style="font-size: 1.1rem; color: var(--text-primary);">Choose Incident Simulation Scenario</h3>
+                  <p style="color: var(--text-secondary); font-size: 0.85rem;">Select an attack archetype to stress-test your team's incident playbooks and crisis escalation.</p>
+                </div>
+              </div>
+
+              <!-- Scenario Cards Grid -->
+              <div id="tabletopScenariosGrid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;">
+                <!-- Dynamically populated -->
+              </div>
+
+              <!-- Start Run Action Card -->
+              <div class="card" style="display: flex; justify-content: space-between; align-items: center; padding: 20px;">
+                <div>
+                  <h4 id="selectedScenarioTitle" style="font-size: 1rem; color: var(--accent-amber); margin-bottom: 4px;">Loading Scenario...</h4>
+                  <div id="selectedScenarioActor" style="font-size: 0.8rem; color: var(--text-secondary); font-family: var(--font-mono);">Threat Actor Profile: ...</div>
+                </div>
+                <button id="btnStartTabletopRun" class="btn btn-primary" style="padding: 10px 24px; font-weight: 600;">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                  Start Incident Exercise
+                </button>
+              </div>
+
+              <!-- Past Exercise Runs History -->
+              <div style="margin-top: 30px;">
+                <h4 style="font-size: 0.95rem; margin-bottom: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em;">Past Tabletop Simulation Runs</h4>
+                <div id="tabletopHistoryContainer" class="card" style="padding: 0; overflow-x: auto;">
+                  <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+                    <thead>
+                      <tr style="background: rgba(0,0,0,0.2); border-bottom: 1px solid var(--border-color); text-align: left;">
+                        <th style="padding: 12px 16px;">Run #</th>
+                        <th style="padding: 12px 16px;">Scenario</th>
+                        <th style="padding: 12px 16px;">Final Outcome</th>
+                        <th style="padding: 12px 16px;">Scores (Cont / Loss / Down / Rep)</th>
+                        <th style="padding: 12px 16px;">Completed At</th>
+                        <th style="padding: 12px 16px; text-align: right;">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tabletopHistoryTableBody">
+                      <tr><td colspan="6" style="padding: 20px; text-align: center; color: var(--text-muted);">No past runs recorded for this assessment.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Incident Room View (In Progress) -->
+            <div id="tabletopPlayView" style="display: none;">
+              
+              <!-- Run Control Bar -->
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <span id="playScenarioCodeBadge" class="badge badge-amber" style="font-family: var(--font-mono); font-size: 0.85rem;">TTS-01</span>
+                  <h3 id="playScenarioTitle" style="font-size: 1.05rem;">Operation BlackByte</h3>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                  <button id="btnAbortTabletopRun" class="btn btn-secondary btn-sm">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <line x1="18" y1="6" x2="6" y2="18"/>
+                      <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                    Abort Exercise
+                  </button>
+                </div>
+              </div>
+
+              <!-- Live Running Score Meters -->
+              <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px;">
+                <div class="card" style="padding: 14px;">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 6px;">
+                    <span>Containment Velocity</span>
+                    <strong id="liveContainmentScore" class="mono" style="color: var(--status-success);">50%</strong>
+                  </div>
+                  <div class="progress-bar-wrap" style="height: 6px;">
+                    <div id="liveContainmentBar" class="progress-bar-fill" style="width: 50%; background: var(--status-success);"></div>
+                  </div>
+                </div>
+
+                <div class="card" style="padding: 14px;">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 6px;">
+                    <span>Data Loss Avoidance</span>
+                    <strong id="liveDataLossScore" class="mono" style="color: #38bdf8;">50%</strong>
+                  </div>
+                  <div class="progress-bar-wrap" style="height: 6px;">
+                    <div id="liveDataLossBar" class="progress-bar-fill" style="width: 50%; background: #38bdf8;"></div>
+                  </div>
+                </div>
+
+                <div class="card" style="padding: 14px;">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 6px;">
+                    <span>Operations Uptime</span>
+                    <strong id="liveDowntimeScore" class="mono" style="color: var(--accent-amber);">50%</strong>
+                  </div>
+                  <div class="progress-bar-wrap" style="height: 6px;">
+                    <div id="liveDowntimeBar" class="progress-bar-fill" style="width: 50%; background: var(--accent-amber);"></div>
+                  </div>
+                </div>
+
+                <div class="card" style="padding: 14px;">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 6px;">
+                    <span>Brand & Trust Impact</span>
+                    <strong id="liveReputationScore" class="mono" style="color: #c084fc;">50%</strong>
+                  </div>
+                  <div class="progress-bar-wrap" style="height: 6px;">
+                    <div id="liveReputationBar" class="progress-bar-fill" style="width: 50%; background: #c084fc;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Briefing Narrative Card -->
+              <div class="tabletop-briefing-card">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <span class="status-dot" style="background: var(--accent-crimson); box-shadow: 0 0 10px var(--accent-crimson);"></span>
+                    <h4 id="playStageTitle" style="font-size: 1.1rem; color: #fecaca; letter-spacing: -0.01em;">Stage 1: Inbound Phishing Alert</h4>
+                  </div>
+                  <span id="playStageOrder" class="badge" style="background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; font-family: var(--font-mono); font-size: 0.75rem;">Stage 1 / 4</span>
+                </div>
+                <p id="playNarrativeText" style="font-size: 0.95rem; color: #e5e7eb; line-height: 1.7; margin-bottom: 8px;">
+                  Briefing narrative loading...
+                </p>
+              </div>
+
+              <!-- Decision Moment Header -->
+              <div style="margin-bottom: 14px;">
+                <h4 style="font-size: 0.85rem; color: var(--accent-amber); text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 8px;">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 14 14"/>
+                  </svg>
+                  Decision Moment &mdash; Select Incident Handler Action:
+                </h4>
+              </div>
+
+              <!-- Clickable Option Cards -->
+              <div id="tabletopChoicesContainer">
+                <!-- Dynamically rendered choice cards -->
+              </div>
+
+            </div>
+
+            <!-- Terminal Outcome & Debrief View -->
+            <div id="tabletopOutcomeView" style="display: none;">
+              
+              <!-- Outcome Banner -->
+              <div class="card" style="border-top: 4px solid var(--accent-amber); margin-bottom: 24px; padding: 28px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                  <div style="display: flex; align-items: center; gap: 14px;">
+                    <span id="outcomeBadge" class="tabletop-outcome-badge outcome-managed">MANAGED</span>
+                    <h2 id="outcomeTitle" style="font-size: 1.3rem;">Controlled / Managed Outcome</h2>
+                  </div>
+                  <button id="btnPlayAgain" class="btn btn-primary btn-sm">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <polyline points="1 4 1 10 7 10"/>
+                      <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                    </svg>
+                    New Exercise Run
+                  </button>
+                </div>
+
+                <p id="outcomeVerdictSummary" style="font-size: 0.95rem; color: var(--text-primary); line-height: 1.6; margin-bottom: 20px;">
+                  Verdict summary...
+                </p>
+
+                <!-- Final Score Meters -->
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; background: rgba(0,0,0,0.3); padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                  <div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px;">Containment Velocity</div>
+                    <div id="finalContainmentVal" class="mono" style="font-size: 1.2rem; font-weight: 700; color: var(--status-success);">75%</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px;">Data Loss Avoidance</div>
+                    <div id="finalDataLossVal" class="mono" style="font-size: 1.2rem; font-weight: 700; color: #38bdf8;">80%</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px;">Operations Uptime</div>
+                    <div id="finalDowntimeVal" class="mono" style="font-size: 1.2rem; font-weight: 700; color: var(--accent-amber);">65%</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px;">Reputational Impact</div>
+                    <div id="finalReputationVal" class="mono" style="font-size: 1.2rem; font-weight: 700; color: #c084fc;">70%</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Two-Column Debrief Layout -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                
+                <!-- Left: Path Taken Timeline -->
+                <div class="card">
+                  <div class="card-header">
+                    <span class="card-title">Incident Response Path Taken</span>
+                  </div>
+                  <div id="outcomePathTimeline" style="padding-top: 10px;">
+                    <!-- Timeline items -->
+                  </div>
+                </div>
+
+                <!-- Right: Gap Analysis & Assessment Debrief -->
+                <div>
+                  <div class="card" style="margin-bottom: 20px;">
+                    <div class="card-header">
+                      <span class="card-title">Organization Posture Gap Analysis</span>
+                    </div>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 14px;">
+                      Comparing exercise outcomes to your organization's real readiness controls:
+                    </p>
+                    <div id="outcomeGapAnalysisList">
+                      <!-- Gap analysis items -->
+                    </div>
+                  </div>
+
+                  <div class="card">
+                    <div class="card-header">
+                      <span class="card-title">Key Strategic Recommendations</span>
+                    </div>
+                    <ul id="outcomeRecommendationsList" style="padding-left: 20px; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7;">
+                      <!-- Bullets -->
+                    </ul>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Empty State (No Assessment Selected) -->
+          <div id="tabletopEmptyState" class="empty-state-card">
+            <div class="empty-state-icon-wrap">
+              <svg class="icon-svg icon-lg" viewBox="0 0 24 24" style="color: #f43f5e;">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                <line x1="4" y1="22" x2="4" y2="15"/>
+              </svg>
+            </div>
+            <h3 style="margin-bottom: 6px;">Incident Response Tabletop Simulator</h3>
+            <p style="color: var(--text-secondary); max-width: 460px; margin: 0 auto 18px; font-size: 0.85rem;">
+              Select an active assessment above to stress-test your organization's people and process readiness through an interactive, branching ransomware attack scenario.
+            </p>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- Modal: Create New Organization & Assessment -->
+  <div id="newAssessmentModal" class="modal-overlay">
+    <div class="modal-content">
+      
+      <div class="modal-header">
+        <h3 style="font-size: 1.1rem;">Initialize Readiness Assessment</h3>
+        <button id="modalCloseBtn" class="modal-close-btn" type="button">&times;</button>
+      </div>
+
+      <form id="formNewAssessment">
+        <div class="form-group">
+          <label class="form-label">Organization Profile Source</label>
+          <select id="modalOrgSelect" class="form-control form-select">
+            <option value="NEW">+ Create New Organization Profile</option>
+          </select>
+        </div>
+
+        <div id="newOrgFieldsGroup">
+          <div class="form-group">
+            <label class="form-label" for="newOrgName">Organization Name *</label>
+            <input type="text" id="newOrgName" class="form-control" placeholder="e.g. Apex Health Systems" required>
+          </div>
+
+          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <label class="form-label" for="newOrgIndustry">Industry *</label>
+              <select id="newOrgIndustry" class="form-control form-select" required>
+                <option value="Healthcare">Healthcare & Hospitals</option>
+                <option value="Financial Services">Financial & Banking</option>
+                <option value="Manufacturing">Manufacturing & Supply</option>
+                <option value="Retail & E-commerce">Retail & E-commerce</option>
+                <option value="Technology & SaaS">Technology & SaaS</option>
+                <option value="Government & Public Sector">Government & Public Sector</option>
+                <option value="Education">Education & Universities</option>
+                <option value="Other">Other / General</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="newOrgSize">Organization Size</label>
+              <select id="newOrgSize" class="form-control form-select">
+                <option value="1-50">1 - 50 employees</option>
+                <option value="51-200" selected>51 - 200 employees</option>
+                <option value="201-1000">201 - 1000 employees</option>
+                <option value="1000+">1000+ Enterprise</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="newOrgCriticalSystems">Critical Systems / Assets</label>
+            <input type="text" id="newOrgCriticalSystems" class="form-control" placeholder="e.g. Electronic Health Records, ERP, SQL Server">
+          </div>
+
+          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <label class="form-label" for="newOrgRto">Target RTO (Max Downtime Hrs)</label>
+              <input type="number" id="newOrgRto" class="form-control" value="24" min="1" max="720">
+            </div>
+            <div>
+              <label class="form-label" for="newOrgRpo">Target RPO (Max Data Loss Hrs)</label>
+              <input type="number" id="newOrgRpo" class="form-control" value="12" min="1" max="720">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="newAssessmentTitle">Assessment Title *</label>
+          <input type="text" id="newAssessmentTitle" class="form-control" placeholder="e.g. Q3 2026 Ransomware Posture Review" required>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button type="button" id="modalCancelBtn" class="btn btn-secondary" style="flex: 1;">Cancel</button>
+          <button type="submit" id="modalSubmitBtn" class="btn btn-primary" style="flex: 1;">Initialize Assessment</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

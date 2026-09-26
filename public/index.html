@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentication Portal | Ransomware Readiness & Response Simulator</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <div class="auth-container">
+      
+      <!-- Brand Header with Vector Icon -->
+      <div class="auth-header">
+        <div class="auth-logo-badge">
+          <svg class="icon-svg icon-lg" viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <h1>Ransomware Readiness Platform</h1>
+        <p>Assessment & Incident Response Simulator · SOC Portal</p>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="auth-tabs">
+        <button id="tabLogin" class="tab-btn active" type="button">Sign In</button>
+        <button id="tabRegister" class="tab-btn" type="button">Create Account</button>
+      </div>
+
+      <!-- Notification Alert -->
+      <div id="authAlert" class="alert"></div>
+
+      <!-- Login Form -->
+      <form id="formLogin">
+        <div class="form-group">
+          <label class="form-label" for="loginUsername">Username or Email</label>
+          <input type="text" id="loginUsername" class="form-control" placeholder="e.g. admin or assessor" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width: 100%;">
+          <svg class="icon-svg" viewBox="0 0 24 24">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+          Sign In to Platform
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="formRegister" style="display: none;">
+        <div class="form-group">
+          <label class="form-label" for="regFullName">Full Name</label>
+          <input type="text" id="regFullName" class="form-control" placeholder="e.g. Alex Mercer" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regUsername">Username</label>
+          <input type="text" id="regUsername" class="form-control" placeholder="e.g. alex_security" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="e.g. alex@enterprise.com" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regPassword">Password (Min 6 chars)</label>
+          <input type="password" id="regPassword" class="form-control" placeholder="••••••••" required autocomplete="new-password">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regRole">Platform Role</label>
+          <select id="regRole" class="form-control form-select">
+            <option value="assessor">Security Assessor (Default)</option>
+            <option value="admin">System Administrator</option>
+          </select>
+        </div>
+
+        <button type="submit" id="regSubmitBtn" class="btn btn-primary" style="width: 100%;">
+          <svg class="icon-svg" viewBox="0 0 24 24">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <line x1="19" y1="8" x2="19" y2="14"/>
+            <line x1="22" y1="11" x2="16" y2="11"/>
+          </svg>
+          Create Account
+        </button>
+      </form>
+
+      <!-- Quick Fill Demo Credentials (Clean SVG Buttons) -->
+      <div class="demo-accounts">
+        <div class="demo-accounts-title">Quick Demo Login (Viva Demonstration)</div>
+        <div class="demo-btn-group">
+          <button type="button" class="btn btn-secondary btn-sm" style="flex: 1;" onclick="fillCredentials('admin', 'Admin@123')">
+            <svg class="icon-svg" viewBox="0 0 24 24" style="color: #c4b5fd;">
+              <path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>
+            </svg>
+            Admin
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" style="flex: 1;" onclick="fillCredentials('assessor', 'Assessor@123')">
+            <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-amber);">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            Assessor
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

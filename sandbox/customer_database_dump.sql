@@ -1,0 +1,1 @@
+CREATE TABLE customers (id INT, email VARCHAR(100), full_name VARCHAR(100));

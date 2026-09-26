@@ -1,0 +1,5 @@
+{
+  "environment": "sandbox-test",
+  "cluster_nodes": 4,
+  "encryption_enabled": false
+}
