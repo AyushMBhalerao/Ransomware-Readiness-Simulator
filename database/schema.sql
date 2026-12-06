@@ -1,7 +1,8 @@
 -- ==========================================================
 -- Ransomware Readiness Assessment & Response Simulator
 -- Database Schema - Phases 1 through 5
--- ==========================================================
+-- =================
+=========================================
 
 CREATE DATABASE IF NOT EXISTS `ransomware_readiness_db`
   DEFAULT CHARACTER SET utf8mb4
