@@ -3,12 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Authentication Portal | Ransomware Readiness & Response Simulator</title>
+  <title>CipherSentinel | Ransomware Readiness</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/intelligence.css">
 </head>
 <body>
 
-  <div class="auth-wrapper">
+  <main class="auth-wrapper portal-layout">
+    <section class="portal-intro">
+      <div class="wordmark"><span class="brand-glyph" aria-hidden="true">C</span>CipherSentinel</div>
+      <h1>Ransomware <br><em>readiness</em> workspace.</h1>
+      <p>Assess your defenses, rehearse recovery and investigate security questions with cited security guidance.</p>
+      <ul class="portal-capabilities"><li>Control assessments & maturity scoring</li><li>Recovery simulations & reporting</li><li>Local assistant with source citations</li></ul>
+    </section>
     <div class="auth-container">
       
       <!-- Brand Header with Vector Icon -->
@@ -19,8 +26,8 @@
             <path d="m9 12 2 2 4-4"/>
           </svg>
         </div>
-        <h1>Ransomware Readiness Platform</h1>
-        <p>Assessment & Incident Response Simulator · SOC Portal</p>
+        <h2 id="authTitle">Welcome back</h2>
+        <p id="authHint">Sign in to your assessment workspace.</p>
       </div>
 
       <!-- Tab Switcher -->
@@ -30,13 +37,13 @@
       </div>
 
       <!-- Notification Alert -->
-      <div id="authAlert" class="alert"></div>
+      <div id="authAlert" class="alert" role="status"></div>
 
       <!-- Login Form -->
       <form id="formLogin">
         <div class="form-group">
           <label class="form-label" for="loginUsername">Username or Email</label>
-          <input type="text" id="loginUsername" class="form-control" placeholder="e.g. admin or assessor" required autocomplete="username">
+          <input type="text" id="loginUsername" class="form-control" placeholder="Enter your username or email" required autocomplete="username">
         </div>
 
         <div class="form-group">
@@ -50,7 +57,7 @@
             <polyline points="10 17 15 12 10 7"/>
             <line x1="15" y1="12" x2="3" y2="12"/>
           </svg>
-          Sign In to Platform
+          Sign in
         </button>
       </form>
 
@@ -76,14 +83,6 @@
           <input type="password" id="regPassword" class="form-control" placeholder="••••••••" required autocomplete="new-password">
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="regRole">Platform Role</label>
-          <select id="regRole" class="form-control form-select">
-            <option value="assessor">Security Assessor (Default)</option>
-            <option value="admin">System Administrator</option>
-          </select>
-        </div>
-
         <button type="submit" id="regSubmitBtn" class="btn btn-primary" style="width: 100%;">
           <svg class="icon-svg" viewBox="0 0 24 24">
             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
@@ -95,28 +94,9 @@
         </button>
       </form>
 
-      <!-- Quick Fill Demo Credentials (Clean SVG Buttons) -->
-      <div class="demo-accounts">
-        <div class="demo-accounts-title">Quick Demo Login (Viva Demonstration)</div>
-        <div class="demo-btn-group">
-          <button type="button" class="btn btn-secondary btn-sm" style="flex: 1;" onclick="fillCredentials('admin', 'Admin@123')">
-            <svg class="icon-svg" viewBox="0 0 24 24" style="color: #c4b5fd;">
-              <path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>
-            </svg>
-            Admin
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm" style="flex: 1;" onclick="fillCredentials('assessor', 'Assessor@123')">
-            <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-amber);">
-              <circle cx="11" cy="11" r="8"/>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
-            Assessor
-          </button>
-        </div>
-      </div>
 
     </div>
-  </div>
+  </main>
 
   <script src="/js/api.js"></script>
   <script src="/js/auth.js"></script>

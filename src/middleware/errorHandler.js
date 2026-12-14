@@ -7,11 +7,11 @@ const logger = require('../utils/logger');
 function errorHandler(err, req, res, next) {
   logger.error(`Unhandled Error on [${req.method}] ${req.originalUrl}:`, err.stack || err.message);
 
-  const statusCode = err.statusCode || (res.statusCode === 200 ? 500 : res.statusCode);
+  const statusCode = err.statusCode || err.status || 500;
   
   res.status(statusCode).json({
     success: false,
-    message: err.message || 'Internal Server Error',
+    message: statusCode >= 500 && process.env.NODE_ENV === 'production' ? 'Service unavailable' : (err.message || 'Internal Server Error'),
     ...(process.env.NODE_ENV === 'development' && { stack: err.stack })
   });
 }

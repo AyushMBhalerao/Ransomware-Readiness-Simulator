@@ -220,26 +220,7 @@ CREATE TABLE IF NOT EXISTS `assessment_recommendations` (
   INDEX `idx_asrec_status` (`status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ==========================================================
--- Default Seed Accounts (Phase 1)
--- ==========================================================
-INSERT INTO `users` (`username`, `email`, `password_hash`, `full_name`, `role`)
-VALUES
-  (
-    'admin',
-    'admin@readiness.local',
-    '$2a$10$wN1rO8Pz7pAdfK2B3zE8eO1/85q3P9p20Z4z9CgHjLmN7Q6wU4X1O', -- Admin@123
-    'System Administrator',
-    'admin'
-  ),
-  (
-    'assessor',
-    'assessor@readiness.local',
-    '$2a$10$V0tD5wR8M2z8vK7b4fG9i.j8V4q6O2X7u8K9m0P1q2R3s4T5u6V7w', -- Assessor@123
-    'Lead Security Assessor',
-    'assessor'
-  )
-ON DUPLICATE KEY UPDATE `username`=`username`;
+-- Accounts are registered through the API or the environment bootstrap.
 
 -- ==========================================================
 -- 10 Assessment Domains Seed Data (Phase 2)
@@ -333,7 +314,7 @@ ON DUPLICATE KEY UPDATE
 -- ==========================================================
 INSERT INTO `recommendation_templates` (`id`, `control_id`, `title`, `action_summary`, `detailed_guidance`, `effort_level`, `cost_tier`, `risk_reduction_score`, `priority_rank`) VALUES
 -- Domain 1: BKP
-(1, 1, 'Implement Immutable & Air-Gapped Cloud/Tape Backup Storage', 'Configure AWS S3 Object Lock (Compliance mode) or offline air-gapped storage isolated from Active Directory credentials.', '1. Provision immutable storage with write-once-read-many (WORM) retention.\n2. Store backup administrative credentials in an out-of-band vault with MFA.\n3. Ensure backup network interfaces use isolated VLANs without direct workstation routing.', 'High', '$$$', 28.50, 1),
+(1, 1, 'Implement Immutable & Air-Gapped Cloud/Tape Backup Storage', 'Configure immutable backup retention or offline air-gapped storage isolated from Active Directory credentials.', '1. Provision immutable storage with write-once-read-many (WORM) retention.\n2. Store backup administrative credentials in an out-of-band vault with MFA.\n3. Ensure backup network interfaces use isolated VLANs without direct workstation routing.', 'High', '$$$', 28.50, 1),
 (2, 2, 'Establish Automated Quarterly Full-System Restore Drills', 'Institute automated sandbox restore validation for critical databases and domain controllers every quarter to verify RTO/RPO targets.', '1. Create automated staging scripts that restore database backups to an isolated sandbox network.\n2. Verify application integrity and execute database consistency checks (DBCC).\n3. Document restore duration against target RTO (24h) and RPO (12h).', 'Medium', '$$', 22.00, 5),
 (3, 3, 'Adopt Complete 3-2-1-1-0 Enterprise Backup Topology', 'Maintain 3 copies of data on 2 different media types, with 1 offsite, 1 immutable/offline, and 0 restoration errors.', '1. Audit backup copies across on-premises NAS and cloud cold storage.\n2. Implement weekly automated hash validation to ensure 0 data corruption errors upon backup ingest.', 'High', '$$', 16.00, 14),
 

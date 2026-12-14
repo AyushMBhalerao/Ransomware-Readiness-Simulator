@@ -1,0 +1,26 @@
+name: Verify platform
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install fastapi httpx pytest numpy pandas scipy scikit-learn joblib "qdrant-client>=1.16,<1.17" "langchain-openai>=0.3,<2"
+      - run: PYTHONPATH=ai_service pytest ai_service/tests -q
+      - run: docker build -t readiness-app .
+      - run: docker compose config --quiet
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only-database-password
+          JWT_SECRET: ci-only-secret-at-least-thirty-two-characters
+          AI_SERVICE_KEY: ci-only-service-key

@@ -1,0 +1,119 @@
+/* Account access and intelligence share the local workspace typography. */
+.wordmark { display: inline-flex; align-items: center; gap: 10px; font-size: 1.05rem; font-weight: 680; color: #eaf5fc; text-decoration: none; letter-spacing: -.04em; }
+.brand-glyph { font: 750 1.25rem Inter,sans-serif; }
+.portal-layout { min-height: 100dvh; height: 100%; overflow-y: auto; display: grid; grid-template-columns: minmax(0,30rem) minmax(0,25rem); align-content: safe center; align-items: center; justify-content: center; gap: clamp(2rem,8vw,8rem); padding: 3rem clamp(1.2rem,5vw,5rem); background: radial-gradient(ellipse at 21% 50%,#142d40 0%,transparent 52%),#0a111c; }
+.portal-intro { animation: enter .32s both; }
+.portal-intro h1 { font-size: clamp(2.65rem,5.3vw,5.25rem); letter-spacing: -.075em; line-height: 1.02; margin: 2rem 0 1.2rem; }
+.portal-intro em { color: #9bded5; font-style: normal; }
+.portal-intro > p { color: #b7c7d7; max-width: 27rem; line-height: 1.65; }
+.portal-capabilities { display: grid; gap: .55rem; margin-top: 1.5rem; list-style: none; }
+.portal-capabilities li { color: #c6d6e3; font-size: .87rem; }
+.portal-capabilities li::before { content: '✓'; margin-right: .7rem; color: #84d9c8; }
+.portal-layout .auth-container { width: 100%; max-width: none; background: #101c2a; border: 1px solid #314251; border-radius: 19px; padding: clamp(1.4rem,3vw,2.25rem); animation: enter .32s both; }
+.auth-container::before,.auth-logo-badge { display: none; }
+.auth-header { text-align: left; margin-bottom: 1.3rem; }
+.auth-header h2 { font-size: 1.55rem; }
+.auth-tabs { background: #0b1521; padding: 4px; border-radius: 9px; }
+.tab-btn.active { color: #deedff; background: #22374b; box-shadow: none; }
+html.intelligence-page,.intelligence-page body { height: auto; min-height: 100%; overflow: visible; }
+.intel-shell { max-width: 75rem; margin: auto; padding: 0 clamp(1rem,4vw,4rem) 2.5rem; }
+.workspace-head { display: flex; justify-content: space-between; align-items: center; height: 72px; border-bottom: 1px solid var(--muted-line); }
+.back-link { color: #bdcfe0; text-decoration: none; font-size: .85rem; }
+.workspace-title h1 { margin: 1.4rem 0 .75rem; font-size: clamp(1.8rem,3vw,2.55rem); letter-spacing: -.055em; }
+.panel-links { display: flex; gap: clamp(.65rem,3vw,2rem); border-bottom: 1px solid var(--border-color); margin-bottom: 1rem; overflow-x: auto; }
+.panel-links a { flex: none; color: #acc0d4; text-decoration: none; font-size: .88rem; padding: .7rem .1rem; border-bottom: 2px solid transparent; }
+.panel-links a[aria-current] { color: #ade3dc; border-color: #89d3c9; }
+.intel-panel { background: #101b29; border: 1px solid #29394a; border-radius: 14px; padding: clamp(1.1rem,3vw,2rem); animation: enter .22s both; }
+.intel-panel h2 { font-size: 1.3rem; }
+.intel-panel > p,.chat-head p { margin: .35rem 0 1rem; color: var(--text-secondary); }
+.input-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(12rem,100%),1fr)); gap: .4rem 1rem; }
+.intel-panel label { font-size: .85rem; color: var(--text-secondary); }
+.intel-panel :is(input,textarea,select) { width: 100%; margin-top: .3rem; padding: .65rem; border: 1px solid #34465a; border-radius: 7px; background: var(--bg-input); color: var(--text-primary); font: inherit; }
+.intel-panel .btn { width: auto; margin-top: .85rem; }
+.workbench-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+.metric-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(10rem,1fr)); gap: .75rem; margin: .8rem 0; }
+.metric-list div,.signal-row { padding: .9rem; border: 1px solid var(--border-color); background: #0e1926; border-radius: 8px; }
+.metric-list dt,.signal-row small,.chat-footnote { color: var(--text-secondary); font-size: .8rem; }
+.metric-list dd { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.signal-row { margin: .45rem 0; } .signal-row small { display: block; }
+.intel-panel ol,.answer-markdown ul { padding-left: 1.5rem; }
+.intel-panel pre { overflow-x: auto; max-width: 100%; padding: .8rem; background: #09131f; }
+.intel-panel details summary { cursor: pointer; }
+.intel-panel [aria-live]:not(:empty) { overflow-wrap: anywhere; }
+.chat-panel { padding: 0; overflow: hidden; background: #0e1825; }
+.chat-head { display: flex; justify-content: space-between; align-items: center; gap: .75rem; border-bottom: 1px solid #29384a; padding: .85rem clamp(1rem,3vw,2rem); background: #121f2e; }
+.chat-head h2 { font-size: 1.03rem; }
+.chat-head .model-status { margin: .15rem 0 0; font-size: .75rem; }
+.model-status::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #d2a96e; margin-right: .4rem; }
+.model-status.online::before { background: #78d7b5; animation: pulse 2s ease 2 alternate; }
+.chat-scroll { height: clamp(19rem,45dvh,36rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-color: #3c5065 transparent; padding: 1.3rem clamp(1rem,4vw,3rem); }
+.chat-welcome { max-width: 36rem; height: 100%; margin: auto; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.chat-welcome h3 { font-size: clamp(1.3rem,3vw,2rem); letter-spacing: -.05em; margin: .6rem 0 .3rem; }
+.chat-welcome p { color: #a7b9cb; font-size: .88rem; }
+.suggestions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 1rem; }
+.suggestions button { background: #132437; color: #bfd9ec; border: 1px solid #31465a; padding: .45rem .7rem; border-radius: 7px; cursor: pointer; text-align: left; }
+.suggestions button:hover { background: #20394e; }
+#analystOutput { display: grid; gap: 12px; }
+.chat-message { max-width: min(90%,48rem); padding: .85rem 1.1rem; border-radius: 12px; border: 1px solid #2c3e4f; background: #132231; animation: enter .18s both; overflow-wrap: anywhere; }
+.chat-message.user { justify-self: end; background: #1a3149; border-color: #34516b; }
+.chat-message.user > p { white-space: pre-wrap; }
+.chat-message.assistant { justify-self: start; }
+.chat-message h4 { font-size: .73rem; color: #9fd7cd; margin-bottom: .3rem; }
+.chat-message.user h4 { color: #a9d2fb; }
+.chat-message :is(details,small) { display: block; margin: .5rem 0; font-size: .82rem; color: var(--text-secondary); }
+.chat-message details > div { margin: .5rem 0; padding: .55rem; background: #0e1b27; border-radius: 6px; }
+.answer-markdown > * + * { margin-top: .5rem; }
+.chat-message a { color: #a9d8ff; text-underline-offset: .16em; }
+.chat-message .quiet-button { font-size: .73rem; padding: .25rem .5rem; margin-top: .25rem; }
+.thinking { color: #aadbd4; animation: pulse 1s ease-in-out infinite alternate; }
+.composer { margin: .5rem clamp(.8rem,3vw,2rem) 0; padding: .65rem; background: #152333; border: 1px solid #41566c; border-radius: 10px; }
+.composer:focus-within { border-color: #7aaec8; }
+.composer textarea { background: transparent; border: 0; margin: 0; resize: vertical; min-height: 3.4rem; max-height: 10rem; font-size: .95rem; }
+.composer-tools { display: flex; align-items: end; justify-content: space-between; gap: .65rem; }
+.composer-tools label { display: flex; align-items: center; gap: .5rem; font-size: .74rem; }
+.composer select { margin: 0; width: auto; max-width: min(18rem,40vw); font-size: .78rem; }
+.composer .btn { margin: 0; min-width: 5.3rem; }
+.chat-panel > .chat-footnote { padding: 0 1rem; text-align: center; margin: .55rem 0; font-size: .72rem; }
+@media(max-width:760px) {
+  .portal-layout { grid-template-columns: minmax(0,26rem); gap: 1.2rem; align-content: safe center; padding: 1.6rem 1rem; }
+  .portal-intro h1 { margin: .8rem 0 .25rem; font-size: 2rem; } .portal-intro br { display: none; }
+  .portal-capabilities { display: none; }
+  .portal-intro > p { font-size: .84rem; }
+  .workspace-head { height: 54px; }
+  .workspace-title h1 { margin-top: 1rem; }
+  .chat-head { padding: .65rem .8rem; }
+  .chat-scroll { height: clamp(18rem,43dvh,30rem); padding: .8rem; }
+  .chat-message { max-width: 96%; }
+  .composer-tools label { flex-direction: column; align-items: start; gap: .1rem; }
+}
+
+@media (min-width: 950px) {
+  .intel-shell {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: 1.75rem;
+  }
+  .workspace-head, .workspace-title { grid-column: 1 / -1; }
+  .workspace-title { padding: .5rem 0 1rem; }
+  .panel-links {
+    flex-direction: column;
+    position: sticky;
+    top: 1rem;
+    gap: .25rem;
+    border: 0;
+  }
+  .panel-links a {
+    border: 1px solid transparent;
+    border-radius: .5rem;
+    padding: .7rem .9rem;
+  }
+  .panel-links a:hover { background: #152437; }
+  .panel-links a[aria-current] {
+    background: #162e3b;
+    border-color: #31525a;
+    color: #bbecdf;
+  }
+  .intel-panel { grid-column: 2; min-width: 0; }
+  .chat-scroll { height: clamp(22rem, 48dvh, 40rem); }
+}

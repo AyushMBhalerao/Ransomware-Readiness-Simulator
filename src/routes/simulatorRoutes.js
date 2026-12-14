@@ -1,3 +1,4 @@
+const { owned } = require('../middleware/ownership');
 /**
  * Simulator Routes
  * Maps /api/simulator endpoints to controller actions.
@@ -12,7 +13,7 @@ const { authenticateToken } = require('../middleware/authMiddleware');
 router.use(authenticateToken);
 
 router.get('/scenarios', simulatorController.getScenarios);
-router.post('/run', simulatorController.runSimulation);
-router.get('/runs/:assessment_id', simulatorController.getRuns);
+router.post('/run', owned('assessment', r => r.body.assessment_id), simulatorController.runSimulation);
+router.get('/runs/:assessment_id', owned('assessment', r => r.params.assessment_id), simulatorController.getRuns);
 
 module.exports = router;

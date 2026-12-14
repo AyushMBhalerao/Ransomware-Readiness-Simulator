@@ -1,0 +1,27 @@
+[
+  {
+    "title": "CISA · StopRansomware Guide",
+    "url": "https://www.cisa.gov/stopransomware/ransomware-guide",
+    "text": "Backup and recovery. Keep offline or immutable copies of critical data. Protect backup administration separately from production accounts. Regularly restore a sample into an isolated environment, check its integrity and record how long recovery takes.\n\nIncident response planning. Define who can isolate a device, coordinate recovery and communicate during an outage. Keep offline copies of the incident plan and contact list. Exercise the plan with a tabletop scenario and assign owners to the gaps it reveals.\n\nContaining a suspected incident. Disconnect affected endpoints from the network and notify the incident lead. Preserve logs and other evidence for investigation. Recover critical services in priority order from trusted backups and validate them before reconnecting.\n\nNetwork segmentation. Separate critical servers, user endpoints and backup infrastructure into network zones. Restrict traffic between zones to required business connections. Maintain an offline network diagram to help responders identify dependencies.\n\nRansomware prevention. Patch exposed systems, require multifactor authentication for remote access, limit administrative privileges and train staff to report suspicious messages."
+  },
+  {
+    "title": "NIST · Cybersecurity Framework organizational profiles",
+    "url": "https://www.nist.gov/cyberframework/profiles",
+    "text": "Organizational weaknesses and readiness improvement. Compare current cybersecurity outcomes with the target outcomes your organization needs. Use the gaps to prioritize work according to mission impact and available resources. Assign an owner to each priority and revisit the profile as work progresses."
+  },
+  {
+    "title": "NIST · Cybersecurity Framework 2.0",
+    "url": "https://www.nist.gov/cyberframework",
+    "text": "Framework functions. Govern, Identify, Protect, Detect, Respond and Recover organize cybersecurity outcomes. Use the functions to examine responsibilities, important assets, safeguards, detection capabilities, incident handling and restoration."
+  },
+  {
+    "title": "MITRE ATT&CK · T1486",
+    "url": "https://attack.mitre.org/techniques/T1486/",
+    "text": "File encryption and detection. Data Encrypted for Impact describes loss of access to data through encryption. Investigate bursts of file writes, rapid renames or unusual extensions together with process activity. A file extension alone cannot establish malicious intent."
+  },
+  {
+    "title": "CIS · Critical Security Controls",
+    "url": "https://www.cisecurity.org/controls/cis-controls-list",
+    "text": "Endpoint security. Inventory devices and software, apply secure configurations and update malware defenses. Collect endpoint audit logs centrally so defenders can investigate alerts across affected machines.\n\nAccess control. Inventory accounts, assign access by job role and remove access when it is no longer needed. Separate privileged accounts from everyday accounts. Require multifactor authentication for administrative and remote access.\n\nRecovery drills. Set recovery priorities and protect recovery data. Test that administrators can restore the services the organization depends on and use the results to improve the recovery process."
+  }
+]

@@ -7,11 +7,7 @@ const jwt = require('jsonwebtoken');
 const logger = require('../utils/logger');
 require('dotenv').config();
 
-if (!process.env.JWT_SECRET) {
-  logger.warn('SECURITY WARNING: JWT_SECRET is not set in .env! Using default fallback secret for local dev environment.');
-}
-
-const JWT_SECRET = process.env.JWT_SECRET || 'ransomware_readiness_jwt_secret_key_viva_2026';
+const { JWT_SECRET } = require('../config/security');
 
 /**
  * Middleware to verify that the request has a valid JWT Bearer token

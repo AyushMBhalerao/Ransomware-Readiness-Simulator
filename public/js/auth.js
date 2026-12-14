@@ -3,9 +3,11 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // If already logged in, redirect to dashboard
+  const params = new URLSearchParams(window.location.search);
+  const destination = params.get('next') === 'intelligence' ? '/intelligence.html' + window.location.hash : '/dashboard';
+  // Return to the requested workspace after authentication.
   if (apiClient.isAuthenticated()) {
-    window.location.href = '/dashboard';
+    window.location.href = destination;
     return;
   }
 
@@ -18,6 +20,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Tab Switching
   tabLogin.addEventListener('click', () => {
+    document.getElementById('authTitle').textContent = 'Welcome back';
+    document.getElementById('authHint').textContent = 'Sign in to your assessment workspace.';
     tabLogin.classList.add('active');
     tabRegister.classList.remove('active');
     formLogin.style.display = 'block';
@@ -26,6 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   tabRegister.addEventListener('click', () => {
+    document.getElementById('authTitle').textContent = 'Create your account';
+    document.getElementById('authHint').textContent = 'Set up an assessor profile for this installation.';
     tabRegister.classList.add('active');
     tabLogin.classList.remove('active');
     formRegister.style.display = 'block';
@@ -68,14 +74,14 @@ document.addEventListener('DOMContentLoaded', () => {
         apiClient.setUser(response.data.user);
         showAlert('Login successful! Redirecting...', 'success');
         setTimeout(() => {
-          window.location.href = '/dashboard';
+          window.location.href = destination;
         }, 600);
       }
     } catch (error) {
       showAlert(error.message || 'Login failed.');
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Sign In to Platform';
+      submitBtn.textContent = 'Sign in';
     }
   });
 
@@ -88,7 +94,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const username = document.getElementById('regUsername').value.trim();
     const email = document.getElementById('regEmail').value.trim();
     const password = document.getElementById('regPassword').value;
-    const role = document.getElementById('regRole').value;
     const submitBtn = document.getElementById('regSubmitBtn');
 
     if (!fullName || !username || !email || !password) {
@@ -109,8 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
         full_name: fullName,
         username,
         email,
-        password,
-        role
+        password
       });
 
       if (response.success && response.data) {
@@ -118,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
         apiClient.setUser(response.data.user);
         showAlert('Registration successful! Redirecting...', 'success');
         setTimeout(() => {
-          window.location.href = '/dashboard';
+          window.location.href = destination;
         }, 600);
       }
     } catch (error) {
@@ -129,10 +133,4 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Quick-Fill Demo Buttons (For fast testing during Viva)
-  window.fillCredentials = function(username, password) {
-    tabLogin.click();
-    document.getElementById('loginUsername').value = username;
-    document.getElementById('loginPassword').value = password;
-  };
 });

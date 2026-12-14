@@ -5,3 +5,10 @@ yarn-debug.log*
 yarn-error.log*
 .DS_Store
 Thumbs.db
+
+__pycache__/
+.pytest_cache/
+.venv/
+*.joblib
+
+/.local/

@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard | Ransomware Readiness & Response Simulator</title>
+  <title>CipherSentinel | Dashboard</title>
   <link rel="stylesheet" href="/css/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/css/intelligence.css">
+  <script src="/assets/chart.js"></script>
 </head>
 <body>
 
   <div class="dashboard-layout">
     
     <!-- Sidebar - Fixed Left Edge -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="workspaceNav" aria-label="Workspace navigation">
       <div class="sidebar-header">
         <div class="brand-logo-mark">
           <svg class="icon-svg icon-lg" viewBox="0 0 24 24">
@@ -21,13 +22,14 @@
           </svg>
         </div>
         <div>
-          <div class="brand-title">RANSOMWARE READINESS</div>
-          <div class="brand-subtitle">SOC Response Simulator</div>
+          <div class="brand-title">CipherSentinel</div>
+          <div class="brand-subtitle">Ransomware readiness</div>
         </div>
       </div>
 
       <nav class="sidebar-nav">
-        <div class="nav-section-title">Core Platform</div>
+
+        <div class="nav-section-title">Workspace</div>
         
         <button id="navBtnOverview" class="nav-item active" type="button">
           <div class="nav-item-left">
@@ -39,7 +41,6 @@
             </svg>
             <span>Overview</span>
           </div>
-          <span class="status-dot-active" title="Active Module"></span>
         </button>
 
         <button id="navBtnAssessment" class="nav-item" type="button">
@@ -51,9 +52,8 @@
               <line x1="16" y1="17" x2="8" y2="17"/>
               <polyline points="10 9 9 9 8 9"/>
             </svg>
-            <span>Assessment Module</span>
+            <span>Assessments</span>
           </div>
-          <span class="status-dot-active" title="Active Module"></span>
         </button>
 
         <button id="navBtnScoring" class="nav-item" type="button">
@@ -65,7 +65,6 @@
             </svg>
             <span>Scoring & Maturity</span>
           </div>
-          <span class="status-dot-active" title="Active Module"></span>
         </button>
 
         <button id="navBtnDetection" class="nav-item" type="button">
@@ -76,7 +75,6 @@
             </svg>
             <span>Sandbox Detection</span>
           </div>
-          <span class="status-dot-active" title="Active Module"></span>
         </button>
 
         <button id="navBtnSimulator" class="nav-item" type="button">
@@ -86,7 +84,6 @@
             </svg>
             <span>What-If Simulator</span>
           </div>
-          <span class="status-dot-active" title="Phase 5 Operational"></span>
         </button>
 
         <button id="navBtnRecommendations" class="nav-item" type="button">
@@ -98,7 +95,6 @@
             </svg>
             <span>Recommendations</span>
           </div>
-          <span class="status-dot-active" title="Phase 6 Complete"></span>
         </button>
 
         <button id="navBtnVisualization" class="nav-item" type="button">
@@ -107,9 +103,8 @@
               <path d="M3 3v18h18"/>
               <path d="m19 9-5 5-4-4-3 3"/>
             </svg>
-            <span>Visualization & Radar</span>
+            <span>Posture analytics</span>
           </div>
-          <span class="status-dot-active" title="Phase 7 Operational"></span>
         </button>
 
         <button id="navBtnReports" class="nav-item" type="button">
@@ -123,7 +118,6 @@
             </svg>
             <span>Reports</span>
           </div>
-          <span class="status-dot-active" title="Phase 8 Complete"></span>
         </button>
 
         <button id="navBtnTabletop" class="nav-item" type="button">
@@ -134,20 +128,11 @@
             </svg>
             <span>Tabletop Simulator</span>
           </div>
-          <span class="status-dot-active" title="Phase 9 Operational"></span>
         </button>
 
-        <div class="nav-section-title">Upcoming Modules</div>
-
-        <div class="nav-item" style="cursor: not-allowed; opacity: 0.5;">
-          <div class="nav-item-left">
-            <svg class="icon-svg" viewBox="0 0 24 24">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
-            <span>System Hardening & Viva</span>
-          </div>
-          <span class="status-dot-muted" title="Phase 10"></span>
-        </div>
+        <div class="nav-section-title">Intelligence</div>
+        <a class="nav-item" href="/intelligence.html#analyst-panel"><span class="nav-item-left"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 6.3L21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7z"/></svg><span>Security assistant</span></span></a>
+        <a class="nav-item" href="/intelligence.html#recovery"><span class="nav-item-left"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3 7 4-14 3 7h5"/></svg><span>Risk intelligence</span></span></a>
       </nav>
 
       <!-- Sidebar Footer -->
@@ -174,7 +159,7 @@
     <div class="main-wrapper">
       
       <!-- Topbar -->
-      <header class="topbar">
+      <header class="topbar"><button class="nav-toggle" id="navToggle" type="button" aria-controls="workspaceNav" aria-expanded="true" aria-label="Toggle navigation"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
         <div class="topbar-title" id="pageTitle">Platform Overview</div>
         <div class="system-status-indicator">
           <div id="dbStatusDot" class="status-dot"></div>
@@ -190,173 +175,25 @@
         <!-- ==================================================== -->
         <section id="viewOverview" class="view-section active">
           
-          <!-- Key Metrics Cards -->
-          <div class="dashboard-grid">
-            <div class="card">
-              <div class="card-header">
-                <span class="card-title">Backend Status</span>
-                <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--status-success);">
-                  <circle cx="12" cy="12" r="10"/>
-                  <polyline points="12 6 12 12 14 14"/>
-                </svg>
-              </div>
-              <div class="card-metric" style="color: var(--status-success);">Active</div>
-              <div class="card-desc">Express REST API & MySQL Operational</div>
-            </div>
-
-            <div class="card">
-              <div class="card-header">
-                <span class="card-title">Server Uptime</span>
-                <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-amber);">
-                  <circle cx="12" cy="12" r="10"/>
-                  <polyline points="12 6 12 12 16 14"/>
-                </svg>
-              </div>
-              <div id="uptimeMetric" class="card-metric mono">0s</div>
-              <div class="card-desc">Continuous local execution</div>
-            </div>
-
-            <div class="card">
-              <div class="card-header">
-                <span class="card-title">Active Assessments</span>
-                <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-cyan);">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                  <polyline points="14 2 14 8 20 8"/>
-                </svg>
-              </div>
-              <div id="assessmentCountMetric" class="card-metric mono">0</div>
-              <div class="card-desc">Recorded in MySQL database</div>
-            </div>
-
-            <div class="card">
-              <div class="card-header">
-                <span class="card-title">Sandbox Telemetry</span>
-                <svg class="icon-svg" viewBox="0 0 24 24" style="color: var(--accent-amber);">
-                  <path d="M2 12h5l3 7 4-14 3 7h5"/>
-                </svg>
-              </div>
-              <div id="telemetryEventCountMetric" class="card-metric mono">0</div>
-              <div class="card-desc">Safe local file events monitored</div>
-            </div>
+          <div class="overview-heading"><div><h1>Readiness overview</h1><p>Your assessments, security posture and next actions.</p></div><button id="btnStartNewAssessmentQuick" class="btn btn-primary">＋ New assessment</button></div>
+          <div class="dashboard-grid overview-metrics">
+            <div class="card"><div class="card-title">Assessments</div><div id="assessmentCountMetric" class="card-metric skeleton">—</div><p class="card-desc">In your workspace</p></div>
+            <div class="card"><div class="card-title">Average readiness</div><div id="averageReadiness" class="card-metric skeleton">—</div><p class="card-desc">Across scored assessments</p></div>
+            <div class="card"><div class="card-title">Endpoint batches</div><div id="telemetryEventCountMetric" class="card-metric skeleton">—</div><p class="card-desc">Latest 100 results</p></div>
+            <div class="card"><div class="card-title">Service uptime</div><div id="uptimeMetric" class="card-metric skeleton">—</div><p class="card-desc">Current gateway session</p></div>
           </div>
-
-          <!-- Quick Action Launch Banner -->
-          <div class="card" style="margin-bottom: 24px; border-color: rgba(245, 158, 11, 0.3); background: linear-gradient(135deg, #161b22 0%, #1c2128 100%);">
-            <div class="card-header">
-              <div>
-                <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Ransomware Preparedness & Detection Hub</h3>
-                <p style="font-size: 0.825rem; color: var(--text-secondary);">
-                  Evaluate readiness across 10 security domains, test What-If ransomware outbreak scenarios, and monitor live sandbox telemetry.
-                </p>
-              </div>
-              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <button id="btnStartNewAssessmentQuick" class="btn btn-primary" style="width: auto;">
-                  <svg class="icon-svg" viewBox="0 0 24 24">
-                    <line x1="12" y1="5" x2="12" y2="19"/>
-                    <line x1="5" y1="12" x2="19" y2="12"/>
-                  </svg>
-                  New Assessment
-                </button>
-                <button id="btnGoToVisualizationQuick" class="btn btn-secondary" style="width: auto; color: #38bdf8; border-color: rgba(56, 189, 248, 0.4);">
-                  <svg class="icon-svg" viewBox="0 0 24 24">
-                    <path d="M3 3v18h18"/>
-                    <path d="m19 9-5 5-4-4-3 3"/>
-                  </svg>
-                  Radar & Analytics
-                </button>
-                <button id="btnGoToRecommendationsQuick" class="btn btn-secondary" style="width: auto; color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.4);">
-                  <svg class="icon-svg" viewBox="0 0 24 24">
-                    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
-                    <path d="M9 18h6"/>
-                    <path d="M10 22h4"/>
-                  </svg>
-                  Recommendations
-                </button>
-                <button id="btnGoToSimulatorQuick" class="btn btn-secondary" style="width: auto;">
-                  <svg class="icon-svg" viewBox="0 0 24 24">
-                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-                  </svg>
-                  What-If Simulator
-                </button>
-                <button id="btnGoToDetectionQuick" class="btn btn-secondary" style="width: auto;">
-                  <svg class="icon-svg" viewBox="0 0 24 24">
-                    <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/>
-                  </svg>
-                  Live Sandbox
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Roadmap Progress Card -->
-          <div class="card" style="margin-bottom: 24px;">
-            <div class="card-header">
-              <span class="card-title">Project Phased Implementation Status</span>
-              <span class="status-dot-active" title="Phase 7 Operational"></span>
-            </div>
-            <div class="roadmap-container">
-              <div class="phase-item active">
-                <div class="phase-info">
-                  <h4>Phase 1: Project Foundation & RBAC Authentication</h4>
-                  <p>Node.js, Express REST API, MySQL pool, bcrypt hashing, JWT auth, Admin & Assessor roles.</p>
-                </div>
-                <span class="nav-badge badge-active">Complete</span>
-              </div>
-
-              <div class="phase-item active">
-                <div class="phase-info">
-                  <h4>Phase 2: Assessment Questionnaire & Organizational Profile</h4>
-                  <p>10 Domains, 30 controls, organizational profile (RTO/RPO), evidence notes, and persistence.</p>
-                </div>
-                <span class="nav-badge badge-active">Complete</span>
-              </div>
-
-              <div class="phase-item active">
-                <div class="phase-info">
-                  <h4>Phase 3: Scoring, Risk & 5-Level Maturity Engine</h4>
-                  <p>Algorithmic domain scoring, critical control failure checks, and readiness maturity modeling.</p>
-                </div>
-                <span class="nav-badge badge-active">Complete</span>
-              </div>
-
-              <div class="phase-item active">
-                <div class="phase-info">
-                  <h4>Phase 4: Harmless Local Sandbox Detection Engine</h4>
-                  <p>Real-time file monitoring in ./sandbox with burst, extension anomaly, and deletion spike rules.</p>
-                </div>
-                <span class="nav-badge badge-active">Complete</span>
-              </div>
-
-              <div class="phase-item active">
-                <div class="phase-info">
-                  <h4>Phase 5: What-If Ransomware Attack Simulator</h4>
-                  <p>Dynamic scenario modeling (storage encryption, phishing, backup wipe), RTO delay, and MITRE progression.</p>
-                </div>
-                <span class="nav-badge badge-active">Complete</span>
-              </div>
-
-              <div class="phase-item active">
-                <div class="phase-info">
-                  <h4>Phase 6: Prioritized Recommendations Engine</h4>
-                  <p>ROI-based prioritization, 3-tier action plans (Quick Wins, Core Projects, Hardening), and status tracking.</p>
-                </div>
-                <span class="nav-badge badge-active">Complete</span>
-              </div>
-
-              <div class="phase-item active">
-                <div class="phase-info">
-                  <h4>Phase 7: Data Visualization & Interactive Radar Charts</h4>
-                  <p>10-domain spider chart, industry benchmark overlays, 5-level maturity distribution, and dual gauges.</p>
-                </div>
-                <span class="nav-badge badge-active">Operational</span>
-              </div>
-            </div>
-          </div>
-
+          <div class="overview-panels"><section class="card recent-panel"><div class="card-header"><h2>Recent assessments</h2><button class="quiet-button" id="overviewAssessments">View all ↗</button></div>
+            <div id="recentAssessments" aria-live="polite">Loading assessments…</div></section>
+            <section class="assistant-promo"><span class="assistant-mark" aria-hidden="true">✦</span><h2>Security assistant</h2><p>Turn questions about your readiness into recommendations with traceable sources.</p><a class="btn btn-secondary" href="/intelligence.html#analyst-panel">Ask the assistant ↗</a></section></div>
+          <section class="workspace-tools"><h2>Assessment tools</h2><div class="tool-grid">
+            <button id="btnGoToVisualizationQuick"><strong>Posture analytics</strong><span>Explore scores across domains ↗</span></button>
+            <button id="btnGoToRecommendationsQuick"><strong>Recommendations</strong><span>Prioritize remediation work ↗</span></button>
+            <button id="btnGoToSimulatorQuick"><strong>What-if simulator</strong><span>Compare scenario outcomes ↗</span></button>
+            <button id="btnGoToDetectionQuick"><strong>Sandbox detection</strong><span>Review local event signals ↗</span></button></div></section>
           <!-- Admin Only User Directory -->
           <div id="adminSection" class="card" style="display: none;">
             <div class="card-header">
-              <span class="card-title">Registered Users Directory (Admin View)</span>
+              <span class="card-title">Registered users · <span id="userCountMetric">—</span></span>
               <span class="user-role-tag role-admin">Admin Privileges</span>
             </div>
             <div style="overflow-x: auto;">
@@ -382,6 +219,7 @@
         <!-- VIEW 2: Assessment Questionnaire Module              -->
         <!-- ==================================================== -->
         <section id="viewAssessment" class="view-section">
+          <div class="section-heading"><h1>Security assessments</h1><p>Review controls, record evidence and track completion.</p></div>
           
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
             <div style="display: flex; align-items: center; gap: 12px;">
@@ -522,6 +360,7 @@
         <!-- VIEW 3: Scoring, Risk & Maturity Engine              -->
         <!-- ==================================================== -->
         <section id="viewScoring" class="view-section">
+          <div class="section-heading"><h1>Scoring & maturity</h1><p>Inspect readiness, risk and maturity across security domains.</p></div>
           
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
             <div style="display: flex; align-items: center; gap: 12px;">
@@ -569,9 +408,9 @@
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                   </svg>
                 </div>
-                <div id="dispReadinessScore" class="score-hero-val mono" style="color: var(--accent-amber);">
-                  0.0%
-                </div>
+                <div class="score-dial"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43"/><circle id="readinessArc" cx="50" cy="50" r="43" pathLength="100"/></svg><div id="dispReadinessScore" class="score-hero-val mono" style="color: var(--accent-amber);">
+                  —
+                </div></div>
                 <div class="progress-bar-bg" style="margin-bottom: 8px;">
                   <div id="readinessScoreBar" class="progress-bar-fill" style="width: 0%;"></div>
                 </div>
@@ -677,7 +516,7 @@
                 <path d="M12 16V8"/>
               </svg>
             </div>
-            <h3 style="margin-bottom: 6px;">No Assessment Results Available</h3>
+            <h3 style="margin-bottom: 6px;">No scores yet</h3>
             <p style="color: var(--text-secondary); max-width: 440px; margin: 0 auto 18px; font-size: 0.85rem;">
               Complete the assessment questionnaire to calculate your readiness score and maturity tier.
             </p>
@@ -692,6 +531,7 @@
         <!-- VIEW 4: Harmless Sandbox Detection Engine (Phase 4)  -->
         <!-- ==================================================== -->
         <section id="viewDetection" class="view-section">
+          <div class="section-heading"><h1>Sandbox detection</h1><p>Review signals from the local exercise environment.</p></div>
           
           <!-- Detection Status & Controls Header -->
           <div class="dashboard-grid">
@@ -699,7 +539,6 @@
             <div class="card">
               <div class="card-header">
                 <span class="card-title">Telemetry Agent</span>
-                <span class="status-dot-active" title="Active"></span>
               </div>
               <div class="card-metric" style="color: var(--status-success); font-size: 1.4rem;">
                 Active Monitoring
@@ -745,7 +584,7 @@
           </div>
 
           <!-- Simulator Action Controls Bar -->
-          <div class="card" style="margin-bottom: 20px; border-color: rgba(245, 158, 11, 0.35);">
+          <div class="card" style="margin-bottom: 20px; border-color: rgba(88, 155, 240, 0.35);">
             <div class="card-header" style="margin-bottom: 0;">
               <div>
                 <h4 style="font-size: 0.95rem; margin-bottom: 2px;">Safe Attack Simulation Controls</h4>
@@ -788,7 +627,6 @@
                   <h4 style="font-size: 0.9rem; font-weight: 700;">Sandbox File-System Event Feed</h4>
                   <span style="font-size: 0.72rem; color: var(--text-muted);">Real-time chokidar telemetry</span>
                 </div>
-                <span class="status-dot-active" title="Streaming Live"></span>
               </div>
               <div id="streamFeedList" class="stream-feed-list">
                 <!-- Dynamically populated events -->
@@ -817,6 +655,7 @@
         <!-- VIEW 5: What-If Ransomware Attack Simulator (Phase 5)-->
         <!-- ==================================================== -->
         <section id="viewSimulator" class="view-section">
+          <div class="section-heading"><h1>What-if simulator</h1><p>Explore the operational impact of a ransomware scenario.</p></div>
           
           <div class="simulator-setup-card">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
@@ -978,7 +817,7 @@
                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
               </svg>
             </div>
-            <h3 style="margin-bottom: 6px;">Ready for What-If Threat Modeling</h3>
+            <h3 style="margin-bottom: 6px;">Choose a scenario to explore</h3>
             <p style="color: var(--text-secondary); max-width: 460px; margin: 0 auto 18px; font-size: 0.85rem;">
               Select a scenario template above and adjust target exposure to simulate the operational and financial impact on this organization.
             </p>
@@ -990,6 +829,7 @@
         <!-- VIEW 6: Prioritized Recommendations Engine (Phase 6) -->
         <!-- ==================================================== -->
         <section id="viewRecommendations" class="view-section">
+          <div class="section-heading"><h1>Recommendations</h1><p>Prioritize controls and track remediation work.</p></div>
           
           <!-- Recommendation Setup & Action Bar -->
           <div class="card" style="margin-bottom: 20px;">
@@ -1267,6 +1107,7 @@
         <!-- VIEW 7: Data Visualization & Interactive Radar       -->
         <!-- ==================================================== -->
         <section id="viewVisualization" class="view-section">
+          <div class="section-heading"><h1>Posture analytics</h1><p>Compare domain scores and industry benchmarks.</p></div>
 
           <!-- Top Action / Assessment Switcher Bar -->
           <div class="card" style="margin-bottom: 20px;">
@@ -1277,10 +1118,10 @@
                     <path d="M3 3v18h18"/>
                     <path d="m19 9-5 5-4-4-3 3"/>
                   </svg>
-                  Security Posture Analytics & Interactive Radar
+                  Domain comparison
                 </h3>
                 <p style="font-size: 0.825rem; color: var(--text-secondary);">
-                  10-Domain Spider/Radar visualization, empirical industry benchmark overlays, 5-level maturity distribution, and risk/readiness gauges.
+                  Compare your domain scores with the built-in reference profile for your industry.
                 </p>
               </div>
 
@@ -1314,7 +1155,7 @@
                   </svg>
                   <span>Industry Benchmark Comparison:</span>
                 </div>
-                <select id="vizBenchmarkSelect" class="form-control form-select" style="min-width: 240px; height: 36px; background-color: #0d1117;">
+                <select id="vizBenchmarkSelect" class="form-control form-select" style="min-width: 240px; height: 36px; background-color: #0d1623;">
                   <!-- Dynamically populated industry profiles -->
                 </select>
                 <label class="benchmark-toggle-switch">
@@ -1387,7 +1228,7 @@
               <div class="card viz-chart-card">
                 <div class="card-header">
                   <div>
-                    <h3 class="card-title" style="font-size: 1rem;">10-Domain Ransomware Readiness Spider Chart</h3>
+                    <h3 class="card-title" style="font-size: 1rem;">Readiness by domain</h3>
                     <p class="card-desc">Comprehensive multi-dimensional evaluation across all defensive layers</p>
                   </div>
                   <div class="viz-legend-pills">
@@ -1501,6 +1342,7 @@
         <!-- VIEW 8: Executive & Technical PDF Reports            -->
         <!-- ==================================================== -->
         <section id="viewReports" class="view-section">
+          <div class="section-heading"><h1>Assessment reports</h1><p>Export executive summaries and technical findings.</p></div>
 
           <!-- Top Action / Assessment Switcher Bar -->
           <div class="card" style="margin-bottom: 20px;">
@@ -1517,7 +1359,7 @@
                   Executive & Technical PDF Reports
                 </h3>
                 <p style="font-size: 0.825rem; color: var(--text-secondary);">
-                  Generate offline, deterministic, publication-grade cybersecurity readiness audits with Enterprise SOC styling.
+                  Select a scored assessment to download a leadership summary or a control-by-control technical report.
                 </p>
               </div>
 
@@ -1637,6 +1479,7 @@
         <!-- VIEW 9: Incident Response Tabletop Simulator         -->
         <!-- ==================================================== -->
         <section id="viewTabletop" class="view-section">
+          <div class="section-heading"><h1>Incident exercises</h1><p>Practice decisions and review recovery outcomes.</p></div>
 
           <!-- Workspace Header Card -->
           <div class="card" style="margin-bottom: 20px;">
@@ -1912,7 +1755,7 @@
   </div>
 
   <!-- Modal: Create New Organization & Assessment -->
-  <div id="newAssessmentModal" class="modal-overlay">
+  <div id="newAssessmentModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="New assessment">
     <div class="modal-content">
       
       <div class="modal-header">
@@ -1990,6 +1833,7 @@
     </div>
   </div>
 
+  <div id="workspaceToast" role="status" hidden></div>
   <script src="/js/api.js"></script>
   <script src="/js/dashboard.js"></script>
 </body>

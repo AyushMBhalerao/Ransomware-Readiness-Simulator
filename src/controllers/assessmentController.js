@@ -326,9 +326,10 @@ async function listAssessments(req, res, next) {
       LEFT JOIN users u ON a.assessor_id = u.id
       LEFT JOIN assessment_answers ans ON a.id = ans.assessment_id
       LEFT JOIN assessment_results r ON a.id = r.assessment_id
+      WHERE o.created_by = ?
       GROUP BY a.id
       ORDER BY a.updated_at DESC
-    `);
+    `, [req.user.id]);
 
     return res.status(200).json({
       success: true,

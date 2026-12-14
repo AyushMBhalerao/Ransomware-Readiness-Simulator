@@ -1,3 +1,4 @@
+const { owned } = require('../middleware/ownership');
 /**
  * PDF Reports API Routes
  */
@@ -11,9 +12,9 @@ const { authenticateToken } = require('../middleware/authMiddleware');
 router.use(authenticateToken);
 
 // GET /api/reports/:assessmentId/executive
-router.get('/:assessmentId/executive', reportController.getExecutiveReport);
+router.get('/:assessmentId/executive', owned('assessment', r => r.params.assessmentId), reportController.getExecutiveReport);
 
 // GET /api/reports/:assessmentId/technical
-router.get('/:assessmentId/technical', reportController.getTechnicalReport);
+router.get('/:assessmentId/technical', owned('assessment', r => r.params.assessmentId), reportController.getTechnicalReport);
 
 module.exports = router;

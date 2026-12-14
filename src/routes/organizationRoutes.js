@@ -1,3 +1,4 @@
+const { owned } = require('../middleware/ownership');
 /**
  * Organization Routes
  * Maps /api/organizations endpoints to controller actions.
@@ -13,6 +14,6 @@ router.use(authenticateToken);
 
 router.post('/', organizationController.createOrganization);
 router.get('/', organizationController.listOrganizations);
-router.get('/:id', organizationController.getOrganization);
+router.get('/:id', owned('organization', r => r.params.id), organizationController.getOrganization);
 
 module.exports = router;

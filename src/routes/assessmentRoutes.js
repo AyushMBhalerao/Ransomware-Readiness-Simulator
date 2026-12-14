@@ -1,3 +1,4 @@
+const { owned } = require('../middleware/ownership');
 /**
  * Assessment Routes
  * Maps /api/assessments endpoints to controller actions.
@@ -15,13 +16,13 @@ router.use(authenticateToken);
 router.get('/domains', assessmentController.getDomainsCatalogue);
 
 // Assessments CRUD & Answer submissions
-router.post('/', assessmentController.createAssessment);
+router.post('/', owned('organization', r => r.body.organization_id), assessmentController.createAssessment);
 router.get('/', assessmentController.listAssessments);
-router.get('/:id', assessmentController.getAssessment);
-router.post('/:id/answers', assessmentController.saveAnswers);
+router.get('/:id', owned('assessment', r => r.params.id), assessmentController.getAssessment);
+router.post('/:id/answers', owned('assessment', r => r.params.id), assessmentController.saveAnswers);
 
 // Phase 3: Scoring & Risk Engine Calculations
-router.post('/:id/calculate', assessmentController.calculateAssessmentScore);
-router.get('/:id/results', assessmentController.getAssessmentResults);
+router.post('/:id/calculate', owned('assessment', r => r.params.id), assessmentController.calculateAssessmentScore);
+router.get('/:id/results', owned('assessment', r => r.params.id), assessmentController.getAssessmentResults);
 
 module.exports = router;

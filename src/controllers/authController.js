@@ -9,7 +9,7 @@ const db = require('../config/db');
 const logger = require('../utils/logger');
 require('dotenv').config();
 
-const JWT_SECRET = process.env.JWT_SECRET || 'ransomware_readiness_jwt_secret_key_viva_2026';
+const { JWT_SECRET } = require('../config/security');
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '8h';
 
 /**
@@ -52,7 +52,7 @@ async function register(req, res, next) {
       });
     }
 
-    const assignedRole = role === 'admin' ? 'admin' : 'assessor';
+    const assignedRole = 'assessor';
 
     // 2. Check for duplicate username or email
     const existingUsers = await db.query(

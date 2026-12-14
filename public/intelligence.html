@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" class="intelligence-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CipherSentinel | AI Risk Intelligence</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/intelligence.css">
+</head>
+<body>
+  <main class="intel-shell">
+    <header class="workspace-head"><a class="wordmark" href="/dashboard"><span class="brand-glyph" aria-hidden="true">C</span>CipherSentinel</a><a class="back-link" href="/dashboard">← Workspace</a></header>
+    <div class="workspace-title"><h1>Risk intelligence</h1></div>
+    <nav class="panel-links" aria-label="Intelligence tools">
+      <a href="#analyst-panel">Security assistant</a><a href="#recovery">Recovery simulator</a>
+      <a href="#endpoints">Endpoint telemetry</a><a href="#advisories">Threat feed</a>
+    </nav>
+    <section id="recovery" class="intel-panel">
+      <h2>Recovery simulation</h2>
+      <p>Set a recovery target and run 10,000 simulated restores. Results depend on your assumptions and drill history.</p>
+      <form id="risk"><div class="input-grid">
+        <label>Baseline recovery (hours)<input name="baseline_hours" type="number" min="1" max="8760" value="24" required></label>
+        <label>Recovery target (hours)<input name="rto_hours" type="number" min="1" max="8760" value="24" required></label>
+        <label>Data loss target (hours)<input name="rpo_hours" type="number" min="0" max="8760" value="12" required></label>
+        <label>Downtime cost per hour<input name="hourly_cost" type="number" min="0" max="1000000000" value="1000" required></label>
+        <label>Control strength (0–1)<input name="control_strength" type="number" step=".01" min="0" max="1" value=".5" required></label>
+        <label>Successful drills<input name="successful_drills" type="number" min="0" max="100000" value="0" required></label>
+        <label>Failed drills<input name="failed_drills" type="number" min="0" max="100000" value="0" required></label>
+      </div><button class="btn btn-primary">Run recovery simulation</button></form>
+      <div id="riskOutput" aria-live="polite"></div>
+    </section>
+    <section id="analyst-panel" class="intel-panel chat-panel">
+      <div class="chat-head"><div><h2>Security assistant</h2><p id="modelStatus" class="model-status" role="status">Checking local model…</p></div>
+        <button class="quiet-button" id="clearChat" type="button" disabled>Clear conversation</button></div>
+      <div id="chatScroll" class="chat-scroll">
+        <div id="chatWelcome" class="chat-welcome"><span class="assistant-mark" aria-hidden="true">✦</span><h3>What would you like to investigate?</h3>
+          <p>Ask about ransomware readiness. Each answer includes the guidance used to produce it.</p>
+          <div class="suggestions"><button type="button">How should we test our backups?</button><button type="button">How can we limit ransomware spread?</button><button type="button">What belongs in an incident response plan?</button></div>
+        </div>
+        <div id="analystOutput" role="log" aria-label="Conversation" aria-live="polite"></div>
+      </div>
+      <form id="analyst" class="composer">
+        <label class="sr-only" for="question">Your cybersecurity question</label>
+        <textarea id="question" name="question" rows="2" minlength="3" maxlength="2000" required placeholder="Ask a security question…"></textarea>
+        <div class="composer-tools"><label>Assessment context <select id="chatAssessment" name="assessment_id"><option value="">General guidance</option></select></label>
+          <button class="btn btn-primary" id="sendQuestion">Send ↗</button></div>
+      </form>
+      <p class="chat-footnote">Sources are project summaries. Review the linked guidance before making changes.</p>
+    </section>
+    <section id="endpoints" class="intel-panel"><h2>Endpoint telemetry</h2>
+      <p>Review your endpoint agent’s results or submit a synthetic batch to try the detector. The training baseline uses synthetic file activity.</p>
+      <p id="liveStatus" role="status">Connecting to live updates…</p>
+      <div class="workbench-actions"><button id="sample" class="btn btn-primary">Analyze sample telemetry</button>
+        <button id="refresh" class="btn btn-secondary">Refresh results</button></div>
+      <p id="sampleStatus" aria-live="polite"></p><div id="telemetryOutput" aria-live="polite"></div>
+    </section>
+    <section id="advisories" class="intel-panel"><h2>Threat feed</h2>
+      <p>Review CISA catalog entries associated with known ransomware campaigns.</p>
+      <button id="threats" class="btn btn-secondary">Load CISA advisories</button><div id="threatOutput" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="/js/api.js"></script><script src="/socket.io/socket.io.js"></script><script src="/assets/marked.js"></script><script src="/assets/purify.js"></script>
+  <script src="/js/analyst.js"></script><script src="/js/intelligence.js"></script>
+</body></html>

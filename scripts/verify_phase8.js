@@ -151,7 +151,7 @@ const mockRecommendations = {
       title: 'Strategic Core Projects',
       count: 5,
       items: [
-        { control_code: 'BKP-01', title: 'Immutable & Offline Backups', priority_score: 85.0, effort_level: 'High', cost_tier: '$$$', status: 'OPEN', action_summary: 'Deploy immutable AWS S3 Object Lock and air-gapped cold storage.' }
+        { control_code: 'BKP-01', title: 'Immutable & Offline Backups', priority_score: 85.0, effort_level: 'High', cost_tier: '$$$', status: 'OPEN', action_summary: 'Deploy immutable backup retention and air-gapped cold storage.' }
       ]
     },
     operationalHardening: {

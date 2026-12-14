@@ -18,6 +18,7 @@ const dbConfig = {
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
+  ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: true, ...(process.env.DB_SSL_CA ? { ca: require('fs').readFileSync(process.env.DB_SSL_CA, 'utf8') } : {}) } : undefined,
   charset: 'utf8mb4'
 };
 
@@ -31,7 +32,7 @@ async function query(sql, params = []) {
     const [results] = await pool.execute(sql, params);
     return results;
   } catch (error) {
-    logger.error(`Database Query Error: ${error.message}`, { sql, params });
+    logger.error('Database query failed', { code: error.code });
     throw error;
   }
 }
@@ -46,7 +47,8 @@ async function initDatabase() {
       host: dbConfig.host,
       port: dbConfig.port,
       user: dbConfig.user,
-      password: dbConfig.password
+      password: dbConfig.password,
+      ssl: dbConfig.ssl
     });
 
     await adminConnection.query(
@@ -365,25 +367,13 @@ async function initDatabase() {
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
 
-    // 20. Seed Default Users
-    const [adminRows] = await connection.execute('SELECT id FROM users WHERE username = ? LIMIT 1', ['admin']);
-    if (adminRows.length === 0) {
-      const adminPasswordHash = await bcrypt.hash('Admin@123', 10);
-      await connection.execute(
-        'INSERT INTO users (username, email, password_hash, full_name, role) VALUES (?, ?, ?, ?, ?)',
-        ['admin', 'admin@readiness.local', adminPasswordHash, 'System Administrator', 'admin']
-      );
-      logger.info('Default Administrator account initialized: username "admin", password "Admin@123"');
-    }
-
-    const [assessorRows] = await connection.execute('SELECT id FROM users WHERE username = ? LIMIT 1', ['assessor']);
-    if (assessorRows.length === 0) {
-      const assessorPasswordHash = await bcrypt.hash('Assessor@123', 10);
-      await connection.execute(
-        'INSERT INTO users (username, email, password_hash, full_name, role) VALUES (?, ?, ?, ?, ?)',
-        ['assessor', 'assessor@readiness.local', assessorPasswordHash, 'Lead Security Assessor', 'assessor']
-      );
-      logger.info('Default Assessor account initialized: username "assessor", password "Assessor@123"');
+    // Optional bootstrap account; never ship known passwords.
+    if (process.env.BOOTSTRAP_ADMIN_PASSWORD) {
+      if (process.env.BOOTSTRAP_ADMIN_PASSWORD.length < 12) throw new Error('Bootstrap password must have at least 12 characters');
+      const [rows] = await connection.execute('SELECT id FROM users WHERE username=?', ['admin']);
+      if (!rows.length) await connection.execute(
+        'INSERT INTO users (username,email,password_hash,full_name,role) VALUES (?,?,?,?,?)',
+        ['admin', process.env.BOOTSTRAP_ADMIN_EMAIL || 'admin@example.invalid', await bcrypt.hash(process.env.BOOTSTRAP_ADMIN_PASSWORD, 12), 'Administrator', 'admin']);
     }
 
     // 17. Seed 10 Domains
@@ -480,7 +470,7 @@ async function initDatabase() {
     // 20. Seed Recommendation Templates for 30 Controls (Phase 6)
     const recTemplatesData = [
       // Domain 1: BKP
-      [1, 1, 'Implement Immutable & Air-Gapped Cloud/Tape Backup Storage', 'Configure AWS S3 Object Lock (Compliance mode) or offline air-gapped storage isolated from Active Directory credentials.', '1. Provision immutable storage with write-once-read-many (WORM) retention.\n2. Store backup administrative credentials in an out-of-band vault with MFA.\n3. Ensure backup network interfaces use isolated VLANs without direct workstation routing.', 'High', '$$$', 28.50, 1],
+      [1, 1, 'Implement Immutable & Air-Gapped Cloud/Tape Backup Storage', 'Configure immutable backup retention or offline air-gapped storage isolated from Active Directory credentials.', '1. Provision immutable storage with write-once-read-many (WORM) retention.\n2. Store backup administrative credentials in an out-of-band vault with MFA.\n3. Ensure backup network interfaces use isolated VLANs without direct workstation routing.', 'High', '$$$', 28.50, 1],
       [2, 2, 'Establish Automated Quarterly Full-System Restore Drills', 'Institute automated sandbox restore validation for critical databases and domain controllers every quarter to verify RTO/RPO targets.', '1. Create automated staging scripts that restore database backups to an isolated sandbox network.\n2. Verify application integrity and execute database consistency checks (DBCC).\n3. Document restore duration against target RTO (24h) and RPO (12h).', 'Medium', '$$', 22.00, 5],
       [3, 3, 'Adopt Complete 3-2-1-1-0 Enterprise Backup Topology', 'Maintain 3 copies of data on 2 different media types, with 1 offsite, 1 immutable/offline, and 0 restoration errors.', '1. Audit backup copies across on-premises NAS and cloud cold storage.\n2. Implement weekly automated hash validation to ensure 0 data corruption errors upon backup ingest.', 'High', '$$', 16.00, 14],
       // Domain 2: EDR

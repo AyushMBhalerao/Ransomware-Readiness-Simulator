@@ -81,9 +81,10 @@ async function listOrganizations(req, res, next) {
       FROM organizations o
       LEFT JOIN users u ON o.created_by = u.id
       LEFT JOIN assessments a ON o.id = a.organization_id
+      WHERE o.created_by = ?
       GROUP BY o.id
       ORDER BY o.created_at DESC
-    `);
+    `, [req.user.id]);
 
     return res.status(200).json({
       success: true,

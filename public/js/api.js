@@ -26,6 +26,7 @@ const apiClient = {
   isAuthenticated: () => !!apiClient.getToken(),
 
   logout: () => {
+    sessionStorage.removeItem('readinessChat');
     apiClient.removeToken();
     apiClient.removeUser();
     window.location.href = '/';

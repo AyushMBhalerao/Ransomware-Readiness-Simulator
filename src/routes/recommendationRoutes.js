@@ -1,3 +1,4 @@
+const { owned } = require('../middleware/ownership');
 /**
  * Recommendation Routes
  * Maps /api/recommendations endpoints to controller actions.
@@ -12,8 +13,8 @@ const { authenticateToken } = require('../middleware/authMiddleware');
 router.use(authenticateToken);
 
 router.get('/templates', recommendationController.getTemplates);
-router.get('/assessment/:assessmentId', recommendationController.getRecommendations);
-router.post('/generate', recommendationController.generateRecommendations);
-router.patch('/:id/status', recommendationController.updateRecommendationStatus);
+router.get('/assessment/:assessmentId', owned('assessment', r => r.params.assessmentId), recommendationController.getRecommendations);
+router.post('/generate', owned('assessment', r => r.body.assessment_id), recommendationController.generateRecommendations);
+router.patch('/:id/status', owned('recommendation', r => r.params.id), recommendationController.updateRecommendationStatus);
 
 module.exports = router;

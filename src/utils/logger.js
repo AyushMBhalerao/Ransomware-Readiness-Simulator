@@ -36,4 +36,8 @@ const logger = {
   }
 };
 
+if (process.env.LOG_FORMAT === 'json') {
+  for (const level of Object.keys(logger)) logger[level] = (message, metadata = '') =>
+    console.log(JSON.stringify({ timestamp: new Date().toISOString(), level, message, metadata }));
+}
 module.exports = logger;

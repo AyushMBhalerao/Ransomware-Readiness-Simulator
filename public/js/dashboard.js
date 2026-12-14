@@ -287,13 +287,59 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (window.Chart) Chart.defaults.animation = reducedMotion.matches ? false : { duration: 420 };
+  const mobileNav = matchMedia('(max-width: 860px)');
+  const navToggle = document.getElementById('navToggle');
+  const sidebar = document.getElementById('workspaceNav');
+  for (const item of sidebar.querySelectorAll('.nav-item')) {
+    item.setAttribute('aria-label', item.textContent.trim());
+    item.title = item.textContent.trim();
+  }
+  function setNavigation(open) {
+    document.body.classList.toggle('nav-collapsed', !open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    sidebar.inert = mobileNav.matches && !open;
+  }
+  setNavigation(!mobileNav.matches);
+  mobileNav.addEventListener('change', () => setNavigation(!mobileNav.matches));
+  navToggle.addEventListener('click', () => setNavigation(navToggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      if (newAssessmentModal.classList.contains('show')) closeModal();
+      else if (mobileNav.matches) { setNavigation(false); navToggle.focus(); }
+    }
+  });
+  let toastTimeout;
+  function notify(message) {
+    const toast = document.getElementById('workspaceToast');
+    toast.textContent = message;
+    toast.hidden = false;
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => { toast.hidden = true; }, 5000);
+  }
+  let scoreFrame;
+  function animateScore(value) {
+    cancelAnimationFrame(scoreFrame);
+    const score = Number(value);
+    document.getElementById('readinessArc').style.strokeDashoffset = 100 - score;
+    const start = performance.now();
+    function update(time) {
+      const fraction = reducedMotion.matches ? 1 : Math.min(1, (time - start) / 420);
+      dispReadinessScore.textContent = Number((score * fraction).toFixed(1)) + '%';
+      if (fraction < 1) scoreFrame = requestAnimationFrame(update);
+    }
+    scoreFrame = requestAnimationFrame(update);
+  }
+
   async function checkHealth() {
     try {
       const health = await apiClient.health.check();
       if (health.success) {
         dbStatusText.textContent = `MySQL Connected (${health.database.latencyMs}ms)`;
         dbStatusDot.className = 'status-dot';
-        uptimeMetric.textContent = `${health.uptimeSeconds}s`;
+        uptimeMetric.textContent = health.uptimeSeconds < 60 ? health.uptimeSeconds + 's' : Math.floor(health.uptimeSeconds / 60) + 'm';
+        uptimeMetric.classList.remove('skeleton');
       } else {
         dbStatusText.textContent = 'MySQL Degraded';
         dbStatusDot.className = 'status-dot degraded';
@@ -332,6 +378,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   // 2. Navigation Switching
   // ==========================================================
   function switchView(viewName) {
+    if (mobileNav.matches) setNavigation(false);
+    document.querySelector('.main-wrapper').scrollTop = 0;
     [navBtnOverview, navBtnAssessment, navBtnScoring, navBtnDetection, navBtnSimulator, navBtnRecommendations, navBtnVisualization, navBtnReports, navBtnTabletop].forEach(btn => {
       if (btn) btn.classList.remove('active');
     });
@@ -397,6 +445,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (navBtnReports) navBtnReports.addEventListener('click', () => switchView('reports'));
   if (navBtnTabletop) navBtnTabletop.addEventListener('click', () => switchView('tabletop'));
 
+  document.getElementById('overviewAssessments').addEventListener('click', () => switchView('assessment'));
+  document.getElementById('btnGoToVisualizationQuick').addEventListener('click', () => switchView('visualization'));
   btnStartNewAssessmentQuick.addEventListener('click', () => {
     switchView('assessment');
     openNewModal();
@@ -425,14 +475,43 @@ document.addEventListener('DOMContentLoaded', async () => {
       const res = await apiClient.assessments.list();
       if (res.success && res.data) {
         assessmentCountMetric.textContent = res.data.total;
+        const assessments = res.data.assessments;
+        const scored = assessments.filter(a => a.readiness_score != null);
+        const average = document.getElementById('averageReadiness');
+        average.textContent = scored.length ? Math.round(scored.reduce((sum, a) => sum + Number(a.readiness_score), 0) / scored.length) + '%' : '—';
+        const recent = document.getElementById('recentAssessments');
+        recent.replaceChildren();
+        if (!assessments.length) recent.textContent = 'No assessments yet. Start one to record your first baseline.';
+        for (const a of assessments.slice(0, 5)) {
+          const row = document.createElement('button');
+          row.className = 'recent-row';
+          const title = document.createElement('strong');
+          title.textContent = a.title;
+          const org = document.createElement('small');
+          org.textContent = a.organization_name;
+          const result = document.createElement('span');
+          result.textContent = a.readiness_score == null ? 'In progress' : Number(a.readiness_score) + '% readiness';
+          row.append(title, org, result);
+          row.addEventListener('click', async () => {
+            switchView('assessment');
+            await loadAssessmentsDropdown(a.id);
+          });
+          recent.append(row);
+        }
+        average.classList.remove('skeleton');
+        assessmentCountMetric.classList.remove('skeleton');
       }
 
-      const eventsRes = await apiClient.detection.getEvents(1);
+      const eventsRes = await apiClient.request('/intelligence/telemetry');
       if (eventsRes.success && eventsRes.data) {
-        telemetryEventCountMetric.textContent = eventsRes.data.total;
+        telemetryEventCountMetric.textContent = eventsRes.data.length;
       }
     } catch (err) {
+      if (assessmentCountMetric.classList.contains('skeleton')) document.getElementById('recentAssessments').textContent = 'Unable to load assessments.';
+      telemetryEventCountMetric.textContent = '—';
       console.error('Failed to load overview metrics:', err);
+    } finally {
+      document.querySelectorAll('.overview-metrics .skeleton').forEach(node => node.classList.remove('skeleton'));
     }
   }
 
@@ -809,6 +888,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
       const res = await apiClient.assessments.saveAnswers(currentAssessmentData.assessment.id, answersPayload);
       if (res.success) {
+        notify('Assessment answers saved.');
         saveStatusIndicator.textContent = `Saved at ${new Date().toLocaleTimeString()}`;
         dispAssessmentStatus.textContent = `Status: ${res.data.status.toUpperCase()}`;
         updateProgressDisplay(res.data.totalAnswered, res.data.totalControls);
@@ -881,7 +961,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       domain_scores
     } = results;
 
-    dispReadinessScore.textContent = `${readiness_score}%`;
+    animateScore(readiness_score);
     readinessScoreBar.style.width = `${readiness_score}%`;
 
     dispRiskScore.textContent = risk_score;
@@ -1082,7 +1162,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         setTimeout(pollDetectionTelemetry, 1500);
       }
     } catch (err) {
-      alert(`Simulation failed: ${err.message}`);
+      notify(`Simulation failed: ${err.message}`);
     } finally {
       btnSimulateAttack.disabled = false;
       btnSimulateAttack.innerHTML = `
@@ -1100,7 +1180,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       await apiClient.detection.resetSandbox();
       await pollDetectionTelemetry();
     } catch (err) {
-      alert(`Failed to reset sandbox: ${err.message}`);
+      notify(`Failed to reset sandbox: ${err.message}`);
     } finally {
       btnResetSandbox.disabled = false;
     }
@@ -1112,7 +1192,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         await apiClient.detection.clearLogs();
         await pollDetectionTelemetry();
       } catch (err) {
-        alert(`Failed to clear logs: ${err.message}`);
+        notify(`Failed to clear logs: ${err.message}`);
       }
     }
   });
@@ -1180,7 +1260,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   btnRunSimulation.addEventListener('click', async () => {
     const targetAssessmentId = simAssessmentSelect.value || assessmentSelect.value;
     if (!targetAssessmentId) {
-      alert('Please select an active assessment profile first.');
+      notify('Please select an active assessment profile first.');
       return;
     }
 
@@ -1202,7 +1282,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         simResultsContainer.style.display = 'block';
       }
     } catch (err) {
-      alert(`Simulation failed: ${err.message}`);
+      notify(`Simulation failed: ${err.message}`);
     } finally {
       btnRunSimulation.disabled = false;
       btnRunSimulation.innerHTML = `
@@ -1333,7 +1413,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     } catch (err) {
       console.error('Failed to load recommendations:', err);
-      alert(`Failed to load remediation recommendations: ${err.message}`);
+      notify(`Failed to load remediation recommendations: ${err.message}`);
     } finally {
       btnRefreshRecommendations.disabled = false;
       btnRefreshRecommendations.innerHTML = `
@@ -1546,7 +1626,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             renderRecommendationsView();
           }
         } catch (err) {
-          alert(`Failed to update recommendation status: ${err.message}`);
+          notify(`Failed to update recommendation status: ${err.message}`);
           renderRecommendationsView(); // revert
         }
       });
@@ -1571,6 +1651,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // ==========================================================
   async function openNewModal() {
     newAssessmentModal.classList.add('show');
+    modalCloseBtn.focus();
     formNewAssessment.reset();
 
     try {
@@ -1645,7 +1726,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       await loadAssessmentsDropdown(createdAssessment.id);
       switchView('assessment');
     } catch (err) {
-      alert(`Failed to initialize assessment: ${err.message}`);
+      notify(`Failed to initialize assessment: ${err.message}`);
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Initialize Assessment';
@@ -1684,7 +1765,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     btnDownloadExecutiveReport.addEventListener('click', async () => {
       const targetId = (reportsAssessmentSelect && reportsAssessmentSelect.value) || assessmentSelect.value;
       if (!targetId) {
-        alert('Please select an active assessment profile first.');
+        notify('Please select an active assessment profile first.');
         return;
       }
 
@@ -1703,7 +1784,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       } catch (err) {
         console.error('Executive report download failed:', err);
         showReportStatus(`Failed to generate executive report: ${err.message}`, true);
-        alert(`Failed to download executive report: ${err.message}`);
+        notify(`Failed to download executive report: ${err.message}`);
       } finally {
         btnDownloadExecutiveReport.disabled = false;
         btnDownloadExecutiveReport.innerHTML = originalHtml;
@@ -1715,7 +1796,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     btnDownloadTechnicalReport.addEventListener('click', async () => {
       const targetId = (reportsAssessmentSelect && reportsAssessmentSelect.value) || assessmentSelect.value;
       if (!targetId) {
-        alert('Please select an active assessment profile first.');
+        notify('Please select an active assessment profile first.');
         return;
       }
 
@@ -1734,7 +1815,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       } catch (err) {
         console.error('Technical report download failed:', err);
         showReportStatus(`Failed to generate technical report: ${err.message}`, true);
-        alert(`Failed to download technical report: ${err.message}`);
+        notify(`Failed to download technical report: ${err.message}`);
       } finally {
         btnDownloadTechnicalReport.disabled = false;
         btnDownloadTechnicalReport.innerHTML = originalHtml;
@@ -1858,12 +1939,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   async function startTabletopRun() {
     const targetAssessmentId = (tabletopAssessmentSelect && tabletopAssessmentSelect.value) || assessmentSelect.value;
     if (!targetAssessmentId) {
-      alert('Please select an active assessment profile first.');
+      notify('Please select an active assessment profile first.');
       return;
     }
 
     if (!selectedTabletopScenarioId) {
-      alert('Please select a scenario to simulate.');
+      notify('Please select a scenario to simulate.');
       return;
     }
 
@@ -1882,7 +1963,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     } catch (err) {
       console.error('Failed to start tabletop run:', err);
-      alert(`Error starting tabletop simulation: ${err.message}`);
+      notify(`Error starting tabletop simulation: ${err.message}`);
     } finally {
       if (btnStartTabletopRun) btnStartTabletopRun.disabled = false;
     }
@@ -1975,7 +2056,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     } catch (err) {
       console.error('Failed to submit choice:', err);
-      alert(`Error submitting choice: ${err.message}`);
+      notify(`Error submitting choice: ${err.message}`);
     }
   }
 
@@ -2094,7 +2175,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 showTabletopOutcomeView();
               }
             } catch (err) {
-              alert(`Failed to load run summary: ${err.message}`);
+              notify(`Failed to load run summary: ${err.message}`);
             }
           });
         });
@@ -2127,7 +2208,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (vizActiveContainer) vizActiveContainer.style.display = 'block';
 
     if (typeof Chart === 'undefined') {
-      alert('Chart.js could not be loaded. Check your internet connection or bundle Chart.js locally.');
+      notify('Chart.js could not be loaded. Reload the dashboard and check the local application service.');
       return;
     }
 
@@ -2146,7 +2227,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       renderVisualizationDashboard(res.data);
     } catch (err) {
       console.error('Failed to load visualization data:', err);
-      alert(`Failed to load visualization: ${err.message}`);
+      notify(`Failed to load visualization: ${err.message}`);
     } finally {
       if (btnRefreshVisualization) {
         btnRefreshVisualization.disabled = false;

@@ -1,3 +1,4 @@
+const { owned } = require('../middleware/ownership');
 /**
  * Visualization & Analytics API Routes
  */
@@ -14,6 +15,6 @@ router.use(authenticateToken);
 router.get('/benchmarks', visualizationController.getBenchmarks);
 
 // GET /api/visualization/assessment/:id
-router.get('/assessment/:id', visualizationController.getVisualizationData);
+router.get('/assessment/:id', owned('assessment', r => r.params.id), visualizationController.getVisualizationData);
 
 module.exports = router;
